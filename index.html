@@ -1,0 +1,1987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: https://cdn.discordapp.com; connect-src https://api.lanyard.rest wss://api.lanyard.rest https://kurfmdbdlvnruokmyvmj.supabase.co wss://kurfmdbdlvnruokmyvmj.supabase.co https://itunes.apple.com; base-uri 'none'; object-src 'none'; form-action 'none'">
+<title>クロニア — Chronia</title>
+<meta name="description" content="Chronia's small corner of the internet, printed in ink.">
+<meta name="theme-color" content="#1b1917">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Shippori+Mincho:wght@400;600;800&family=Yuji+Boku&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+  :root{
+    --ink:#1b1917;
+    --ink-soft:#3a3632;
+    --paper:#ece7dc;
+    --paper-deep:#e1dbce;
+    --faint:#8d867a;
+    --seal:#b3321f;
+    --brush:"Yuji Boku","Shippori Mincho",serif;
+    --serif:"Shippori Mincho","Yu Mincho","Hiragino Mincho ProN",serif;
+    --mono:"DM Mono",ui-monospace,monospace;
+    --gutter:clamp(22px,4.5vw,64px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;transition:filter 1.4s ease}
+  html.bent{filter:invert(1) hue-rotate(180deg)}
+  body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:16px;line-height:1.95;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  button{font:inherit;color:inherit}
+  .sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ink);color:var(--paper);padding:8px 14px;font-family:var(--mono);font-size:12px;text-decoration:none}
+  .skip:focus{top:12px}
+  :focus-visible{outline:2px dashed var(--seal);outline-offset:4px}
+  .defs{position:absolute;width:0;height:0}
+  .label{font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase}
+  .fi{fill:var(--ink)} .fp{fill:var(--paper)} .si{stroke:var(--ink)} .sp{stroke:var(--paper)}
+
+  .grain{
+    position:fixed;inset:0;pointer-events:none;z-index:50;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1  0 0 0 0 .09  0 0 0 0 .08  0 0 0 .55 -.12'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode:multiply;opacity:.55;animation:breathe 12s ease-in-out infinite;
+  }
+  @keyframes breathe{0%,100%{opacity:.44}50%{opacity:.62}}
+  .fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+  .pond,.pond-top{position:fixed;top:0;bottom:0;left:0;width:0;pointer-events:none;overflow:hidden}
+  .pond{z-index:0}
+  .pond-top{z-index:5}
+
+  .book{display:grid;grid-template-columns:minmax(300px,36%) minmax(0,1fr) 138px;min-height:100vh}
+
+  /* ---------- ink panel ---------- */
+  .ink{
+    background:var(--ink);color:var(--paper);
+    position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;
+    display:flex;flex-direction:column;
+  }
+  .splatter{position:absolute;inset:0;pointer-events:none}
+  .splatter i{position:absolute;background:var(--paper);border-radius:50%}
+  .sky{position:absolute;left:14%;top:15%;width:66px;height:66px;filter:url(#rough-s);z-index:1}
+  .sky.big{width:104px;height:104px;left:10%;top:13%}
+  .weather{position:absolute;left:24px;top:22px;color:var(--faint);line-height:1.9;z-index:2}
+  .weather b{display:block;font-family:var(--brush);font-weight:400;font-size:26px;letter-spacing:.1em;color:var(--paper);text-transform:none;line-height:1.3}
+
+  .nafuda{
+    position:absolute;top:0;right:17%;z-index:3;width:84px;margin-right:-42px;
+    display:flex;flex-direction:column;align-items:center;
+    transform-origin:50% 0;will-change:transform;
+  }
+  .nafuda .cord{width:2px;height:15vh;min-height:70px;background:var(--paper);opacity:.85}
+  .nafuda .knot{width:9px;height:9px;border-radius:50%;background:var(--paper);margin:-2px 0 -6px;z-index:1}
+  .streamer{display:none;position:absolute;top:calc(15vh - 6px);width:9px;height:58px;background:var(--paper);clip-path:polygon(0 0,100% 0,100% 30%,0 45%,0 55%,100% 70%,100% 100%,0 100%)}
+  .streamer.l{left:24px;transform:rotate(14deg);transform-origin:50% 0}
+  .streamer.r{right:24px;transform:rotate(-14deg);transform-origin:50% 0}
+  html[data-dress="newyear"] .streamer{display:block}
+  .slip{
+    width:84px;padding:18px 0 12px;border:0;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;
+    background:var(--paper);color:var(--ink);
+    display:flex;flex-direction:column;align-items:center;gap:10px;
+    clip-path:polygon(14% 0,86% 0,100% 7%,100% 100%,0 100%,0 7%);
+    position:relative;transition:opacity .8s,color .8s;
+  }
+  .slip:active{cursor:grabbing}
+  .slip:focus-visible{outline:2px dashed var(--seal);outline-offset:-7px}
+  .slip::before{content:"";position:absolute;top:7px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--ink)}
+  .slip .who{font-family:var(--mono);font-size:8.5px;letter-spacing:.2em;margin-top:6px}
+  .slip .state{writing-mode:vertical-rl;font-family:var(--brush);font-size:40px;line-height:1;letter-spacing:.06em;filter:url(#rough-s);min-height:2em}
+  .slip .seal{
+    width:30px;height:30px;border:2.5px solid var(--seal);color:var(--seal);border-radius:5px;
+    display:grid;place-items:center;font-family:var(--brush);font-size:15px;line-height:1;
+    transform:rotate(-6deg);filter:url(#stamp);
+  }
+  .slip .en{font-family:var(--mono);font-size:8px;letter-spacing:.14em;text-transform:uppercase;border-top:1px dashed var(--ink);padding-top:7px;width:70%;text-align:center;line-height:1.5}
+  .nafuda[data-status="offline"] .slip{opacity:.62}
+  .nafuda[data-status="offline"] .state{color:var(--ink-soft)}
+
+  .eye-slot{position:relative;z-index:1;margin-top:auto;display:block;width:100%;outline-offset:-6px}
+  .eye-slot svg,.eye-slot img{display:block;width:100%;height:auto}
+  .lid{transform:translateY(-130px);transition:transform .1s ease-in}
+  .eye-slot.blink .lid,.eye-slot.closed .lid{transform:none}
+  .eye-slot.closed .lid{transition:transform .9s ease-in-out}
+
+  .firefly{position:absolute;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;border:0;background:none;padding:0;cursor:pointer;z-index:4;border-radius:50%}
+  .firefly::before{content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:var(--paper);transition:transform .5s,opacity .5s}
+  .firefly::after{content:"";position:absolute;inset:8px;border-radius:50%;border:1px solid var(--paper);opacity:.3}
+  .firefly.caught::before{transform:scale(4);opacity:0}
+  .firefly.caught::after{opacity:0}
+
+  /* ---------- pages ---------- */
+  .pages{position:relative;z-index:1;padding:0 var(--gutter);min-width:0}
+  .chapter{
+    display:grid;grid-template-columns:minmax(0,1fr) 76px;gap:clamp(22px,3vw,44px);
+    padding:10vh 0 8vh;border-bottom:1px solid rgba(27,25,23,.18);
+  }
+  .chapter[hidden]{display:none}
+  .spine{
+    order:2;display:flex;flex-direction:column;align-items:center;gap:16px;
+    position:sticky;top:11vh;align-self:start;
+  }
+  .spine .num{font-family:var(--brush);font-size:60px;line-height:1;filter:url(#rough-s)}
+  .spine h2{writing-mode:vertical-rl;font-family:var(--brush);font-weight:400;font-size:27px;letter-spacing:.32em;line-height:1}
+  .spine .bar{width:16px;height:120px;color:var(--ink)}
+  .spine .label{writing-mode:vertical-rl;color:var(--faint)}
+  .body{max-width:600px;min-width:0}
+  .body p{max-width:54ch}
+  .body p+p{margin-top:18px}
+  .kicker{color:var(--faint);margin-top:14px}
+  .stroke{display:block;width:100%;height:13px;margin:22px 0 26px;color:var(--ink)}
+  em{font-style:normal;background:linear-gradient(transparent 62%,rgba(27,25,23,.16) 62%)}
+
+  .js .bleed{opacity:0;filter:blur(6px);transform:translateY(12px);transition:opacity 1.2s ease,filter 1.4s ease,transform 1.2s ease}
+  .js .bleed.in{opacity:1;filter:none;transform:none}
+  .js .stroke{clip-path:inset(0 100% 0 0);transition:clip-path 1.5s cubic-bezier(.6,.05,.3,1) .35s}
+  .js .stroke.in{clip-path:inset(0 0 0 0)}
+  .js .spine .bar{clip-path:inset(0 0 100% 0);transition:clip-path 1.2s ease .6s}
+  .js .spine.in .bar{clip-path:inset(0 0 0 0)}
+
+  /* about */
+  .me{display:flex;gap:24px;align-items:flex-end;margin-bottom:6px}
+  .portrait{flex:none;width:112px;text-align:center}
+  .portrait .frame{
+    width:112px;height:112px;display:grid;place-items:center;background:var(--ink);color:var(--paper);
+    font-family:var(--brush);font-size:40px;
+    border:2px solid var(--ink);outline:1px solid var(--ink);outline-offset:3px;overflow:hidden;
+  }
+  .portrait img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.5) brightness(1.05)}
+  .portrait span{display:block;font-family:var(--mono);font-size:9.5px;margin-top:10px;letter-spacing:.04em;color:var(--ink-soft);overflow-wrap:anywhere}
+  .hello{font-family:var(--brush);font-weight:400;font-size:clamp(38px,5vw,60px);line-height:1.15;filter:url(#rough-s)}
+  .facts{list-style:none;margin-top:22px}
+  .facts li{padding-left:26px;position:relative;margin-top:6px}
+  .facts li::before{content:"";position:absolute;left:2px;top:.78em;width:11px;height:5px;background:var(--ink);border-radius:60% 40% 50% 50%;transform:rotate(-18deg);filter:url(#rough-s)}
+
+  /* now */
+  .koma{display:grid;grid-template-columns:1.5fr 1fr;grid-template-rows:auto auto;gap:10px;margin-top:8px}
+  .koma>div{border:2px solid var(--ink);position:relative;padding:18px;background:var(--paper);overflow:hidden;min-width:0}
+  .koma .big{grid-row:1/3;display:flex;flex-direction:row-reverse;gap:18px;min-height:260px}
+  .koma .shout{writing-mode:vertical-rl;font-family:var(--brush);font-size:54px;line-height:1.05;filter:url(#rough-s);transition:opacity .6s}
+  .koma .tate{writing-mode:vertical-rl;font-size:15px;line-height:2;letter-spacing:.08em;max-height:230px;overflow:hidden}
+  .koma .tate .label{letter-spacing:.14em;color:var(--ink-soft)}
+  .koma .tone{position:absolute;left:0;bottom:0;width:70%;height:60%;pointer-events:none;
+    background-image:radial-gradient(var(--ink) 1.2px,transparent 1.5px);background-size:6px 6px;
+    -webkit-mask-image:linear-gradient(45deg,#000,transparent 62%);mask-image:linear-gradient(45deg,#000,transparent 62%);opacity:.6}
+  .koma .dark{background:var(--ink);color:var(--paper)}
+  .koma .cell .label{display:block;opacity:.6;margin-bottom:4px}
+  .koma .cell b{font-family:var(--brush);font-weight:400;font-size:24px;line-height:1.3;display:block;overflow-wrap:anywhere;position:relative}
+  .koma .cell span{font-family:var(--mono);font-size:11.5px;position:relative;overflow-wrap:anywhere}
+  .koma .lines{position:absolute;inset:0;opacity:.16;pointer-events:none;
+    background:repeating-conic-gradient(from 0deg at 100% 0,var(--paper) 0 1deg,transparent 1deg 5deg);animation:speed 9s linear infinite}
+  @keyframes speed{50%{opacity:.26}}
+  .devs{display:flex;gap:12px;margin-top:8px}
+  .devs svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.25;transition:opacity .6s}
+  .devs svg.on{opacity:1}
+
+  .works{list-style:none}
+  .works li{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:baseline;padding:16px 0;border-bottom:1px dashed rgba(27,25,23,.4)}
+  .works b{font-weight:800;font-size:18px}
+  .works span{display:block;color:var(--ink-soft);font-size:14px}
+
+  /* guestbook */
+  .seg{display:flex;gap:8px;margin-bottom:22px}
+  .seg button{font-family:var(--brush);font-size:17px;padding:2px 14px;border:1.5px solid var(--ink);background:none;cursor:pointer}
+  .seg button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+  .seg small{font-family:var(--mono);font-size:9px;letter-spacing:.14em;margin-left:6px;text-transform:uppercase}
+  .tanzaku{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:14px 12px;flex-wrap:wrap;padding-top:28px;list-style:none;min-height:120px}
+  .tanzaku li{
+    min-width:60px;height:270px;border:1.5px solid var(--ink);background:var(--paper);
+    position:relative;padding:22px 10px 10px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:8px;
+    transform-origin:50% -26px;margin-top:4px;
+  }
+  .tanzaku li.inv{background:var(--ink);color:var(--paper)}
+  .tanzaku li::before{content:"";position:absolute;left:50%;top:-28px;width:1.5px;height:34px;background:var(--ink)}
+  .tanzaku li::after{content:"";position:absolute;left:50%;top:8px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:currentColor}
+  .tanzaku p{writing-mode:vertical-rl;font-size:13.5px;line-height:1.55;letter-spacing:.04em;max-height:200px;margin:0;overflow-wrap:anywhere}
+  .tanzaku b{font-family:var(--mono);font-weight:400;font-size:8.5px;letter-spacing:.06em;writing-mode:vertical-rl;opacity:.75;max-height:70px;overflow:hidden}
+  .tanzaku li.empty{border-style:dashed;background:none;color:var(--faint);height:200px}
+  .tanzaku li.empty::before,.tanzaku li.empty::after{display:none}
+  .tanzaku li.new{animation:hang .9s cubic-bezier(.2,1.5,.4,1)}
+  @keyframes hang{from{transform:translateY(-30px);opacity:0}}
+  .pager{display:flex;gap:10px;margin-top:18px}
+  .pager button,.more{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;background:none;border:1px dashed var(--ink);padding:6px 10px;cursor:pointer}
+  .pager button:hover{background:var(--ink);color:var(--paper)}
+  .pager button[hidden]{display:none}
+  .write{margin-top:30px;display:grid;grid-template-columns:1fr 2fr auto;gap:18px 20px;align-items:end}
+  .write .f{position:relative;min-width:0}
+  .write label{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+  .write input,.write textarea{width:100%;background:none;border:0;border-bottom:2px solid var(--ink);border-radius:0;font:inherit;font-size:15px;line-height:1.6;padding:4px 2px;color:var(--ink);outline:0;resize:none}
+  .write textarea{height:2.1em;field-sizing:content;min-height:2.1em;max-height:9em}
+  .write input:focus,.write textarea:focus{border-bottom-style:dashed}
+  .write .count{position:absolute;right:0;top:2px;font-family:var(--mono);font-size:9px;color:var(--faint)}
+  .seal-btn{font-family:var(--brush);font-size:18px;background:var(--ink);color:var(--paper);border:0;padding:8px 18px;cursor:pointer;filter:url(#rough-s);white-space:nowrap}
+  .seal-btn:disabled{opacity:.45;cursor:default}
+  .form-status{grid-column:1/-1;font-family:var(--mono);font-size:12px;min-height:1.4em;color:var(--ink-soft)}
+  .form-status[data-error]{color:var(--seal)}
+  .suggest{position:absolute;left:0;right:0;top:100%;z-index:6;background:var(--paper);border:1.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink);max-height:240px;overflow:auto}
+  .suggest[hidden]{display:none}
+  .suggest [role="option"]{padding:7px 10px;font-size:14px;cursor:pointer;border-bottom:1px dashed rgba(27,25,23,.3);line-height:1.4}
+  .suggest [role="option"] small{display:block;font-family:var(--mono);font-size:10px;color:var(--faint)}
+  .suggest [aria-selected="true"],.suggest [role="option"]:hover{background:var(--ink);color:var(--paper)}
+  .closed-book{margin-top:20px;font-family:var(--brush);font-size:20px}
+  .closed-book small{display:block;font-family:var(--mono);font-size:11px;color:var(--faint)}
+
+  /* seal book */
+  .shuin{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;max-width:470px;list-style:none}
+  .shuin li{aspect-ratio:1;border:1.5px dashed rgba(27,25,23,.45);border-radius:50%;display:grid;place-items:center;font-family:var(--brush);font-size:20px;color:rgba(27,25,23,.3)}
+  .shuin li.got{border:3px solid var(--seal);color:var(--seal);border-radius:12px;font-size:34px;transform:rotate(-7deg);filter:url(#stamp)}
+  .shuin li.stamp{animation:stamp .6s cubic-bezier(.2,1.6,.4,1)}
+  @keyframes stamp{0%{transform:scale(1.9) rotate(-20deg);opacity:0}60%{opacity:1}100%{transform:rotate(-7deg)}}
+  .hint{margin-top:22px;font-size:14.5px;color:var(--ink-soft)}
+  .found-list{margin-top:8px;font-family:var(--mono);font-size:11px;color:var(--faint);line-height:1.8}
+
+  /* contact */
+  .fuda{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:11px;margin-top:14px;flex-wrap:wrap}
+  .fuda a{
+    width:64px;height:210px;flex:none;border:2px solid var(--ink);outline:1px solid var(--ink);outline-offset:-7px;text-decoration:none;
+    display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:18px 0 14px;
+    transition:background .25s,color .25s;background:var(--paper);
+  }
+  .fuda a:hover,.fuda a:focus-visible{background:var(--ink);color:var(--paper);outline-color:var(--paper)}
+  .fuda .jp{writing-mode:vertical-rl;font-family:var(--brush);font-size:22px;letter-spacing:.08em;line-height:1}
+  .fuda .label{font-size:8.5px;letter-spacing:.14em}
+
+  .range{display:block;width:calc(100% + 2*var(--gutter));margin:4vh calc(-1*var(--gutter)) 0;height:auto;overflow:visible}
+  .mist{animation:mist 28s ease-in-out infinite alternate}
+  .mist.b{animation-duration:37s;animation-direction:alternate-reverse}
+  @keyframes mist{from{transform:translateX(-70px)}to{transform:translateX(70px)}}
+  .colophon{padding:6vh 0 9vh;font-family:var(--mono);font-size:11px;color:var(--faint);line-height:1.9}
+  .colophon a{color:var(--ink-soft)}
+
+  .koi{position:absolute;left:0;top:0;width:110px;opacity:.42;will-change:transform}
+  .koi.small{width:78px;opacity:.28}
+  .redkoi{position:absolute;left:0;top:0;width:96px;height:34px;border:0;background:none;padding:0;cursor:pointer;pointer-events:auto;will-change:transform}
+  .redkoi svg{width:100%;height:100%;display:block}
+  .ripple{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border:1.2px solid var(--ink);border-radius:50%;opacity:.3;animation:ripple 2.8s ease-out forwards}
+  .ripple.r2{animation-delay:.35s;opacity:0}
+  @keyframes ripple{0%{opacity:.32}100%{width:110px;height:110px;margin:-55px 0 0 -55px;opacity:0}}
+
+  /* ---------- title strip ---------- */
+  .strip{
+    background:var(--paper-deep);border-left:1px solid rgba(27,25,23,.18);
+    position:sticky;top:0;height:100vh;height:100dvh;z-index:2;
+    display:flex;flex-direction:column;align-items:center;padding:22px 0 20px;
+  }
+  .strip .mark{font-family:var(--brush);font-size:16px;letter-spacing:.3em;margin-right:-.3em}
+  .strip .no{margin-top:4px;font-weight:500}
+  .strip .box{margin-top:8px;border:1px solid var(--ink);padding:1px 6px;font-size:7.5px;letter-spacing:.12em;white-space:nowrap}
+  .strip .mid{flex:1;display:flex;align-items:center;gap:6px;width:100%;justify-content:center;min-height:0}
+  .strip h1{
+    writing-mode:vertical-rl;font-family:var(--brush);font-weight:400;cursor:default;user-select:none;-webkit-user-select:none;
+    font-size:clamp(46px,9.5vh,74px);line-height:1;-webkit-text-stroke:2.5px var(--ink);filter:url(#rough);
+  }
+  .rail{
+    align-self:stretch;margin:26px 0;width:22px;position:relative;
+    display:flex;flex-direction:column;justify-content:space-around;align-items:center;
+    background:repeating-linear-gradient(var(--ink) 0 14px,transparent 14px 22px) center/1.5px 100% no-repeat;
+  }
+  .rail a{
+    width:22px;height:22px;border-radius:50%;background:var(--paper-deep);border:1.5px solid var(--ink);text-decoration:none;
+    display:grid;place-items:center;font-family:var(--brush);font-size:11px;line-height:1;
+    transition:transform .25s,background .25s,color .25s;
+  }
+  .rail a:hover,.rail a[aria-current]{background:var(--ink);color:var(--paper);transform:scale(1.25)}
+  .sound{margin-bottom:12px;font-family:var(--brush);font-size:15px;width:34px;height:34px;flex:none;border-radius:50%;border:1.5px solid var(--ink);background:none;cursor:pointer;position:relative}
+  .sound:hover,.sound[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+  .sound[aria-pressed="true"]::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid var(--ink);animation:hum 2.4s ease-out infinite}
+  @keyframes hum{from{opacity:.6;transform:scale(.9)}to{opacity:0;transform:scale(1.4)}}
+  .when{display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:14px}
+  .when span:first-child{writing-mode:vertical-rl;font-size:11.5px;letter-spacing:.3em;line-height:1.7;color:var(--ink-soft);height:150px;text-align:center}
+  .when .gmt{font-size:8px;color:var(--faint);letter-spacing:.1em}
+  .strip .orn{width:66px;height:auto;filter:url(#rough-s)}
+
+  .toast{
+    position:fixed;left:50%;bottom:26px;z-index:60;display:flex;gap:14px;align-items:center;
+    background:var(--paper);border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:10px 18px 10px 12px;
+    transform:translate(-50%,24px);opacity:0;pointer-events:none;transition:opacity .45s,transform .45s;max-width:calc(100vw - 32px);
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .toast .k{width:44px;height:44px;border:3px solid var(--seal);color:var(--seal);border-radius:8px;display:grid;place-items:center;font-family:var(--brush);font-size:26px;transform:rotate(-7deg);filter:url(#stamp);flex:none}
+  .toast b{display:block;font-weight:800;font-size:15px;line-height:1.3}
+  .toast span{font-family:var(--mono);font-size:10.5px;color:var(--ink-soft);letter-spacing:.08em}
+
+  @media (max-width:1100px){
+    .book{grid-template-columns:minmax(260px,34%) minmax(0,1fr) 118px}
+    .koma{grid-template-columns:1fr}
+    .koma .big{grid-row:auto}
+    .write{grid-template-columns:1fr 1fr}
+    .write .wide{grid-column:1/-1}
+  }
+  @media (max-width:820px){
+    .book{grid-template-columns:1fr}
+    .strip{
+      order:-1;top:0;height:auto;z-index:20;flex-direction:row;padding:8px 14px;gap:12px;
+      border-left:0;border-bottom:1px solid rgba(27,25,23,.25);
+    }
+    .strip .no,.strip .box,.rail,.when,.strip .orn{display:none}
+    .strip .mid{justify-content:flex-end}
+    .strip h1{writing-mode:horizontal-tb;font-size:30px;-webkit-text-stroke:1.2px var(--ink);letter-spacing:.06em}
+    .sound{margin:0}
+    .ink{position:relative;height:86vh;height:86svh;min-height:540px}
+    .weather b{font-size:22px}
+    .nafuda{right:22%}
+    .chapter{grid-template-columns:1fr;padding:8vh 0 6vh;gap:18px}
+    .spine{order:0;position:static;flex-direction:row;align-items:baseline;gap:14px}
+    .spine .num{font-size:44px}
+    .spine h2{writing-mode:horizontal-tb;font-size:24px;letter-spacing:.2em}
+    .spine .label{writing-mode:horizontal-tb}
+    .spine .bar{display:none}
+    .me{flex-direction:column;align-items:flex-start}
+    .write{grid-template-columns:1fr}
+    .koma .shout{font-size:44px}
+    .tanzaku li{height:240px;min-width:54px}
+    .tanzaku p{max-height:170px;font-size:13px}
+    .fuda{gap:8px}
+    .fuda a{width:54px;height:196px}
+    .fuda .jp{font-size:19px}
+    .shuin{gap:10px}
+    .koi{width:70px;opacity:.3}
+    .koi.small{width:52px;opacity:.2}
+    .shuin li.got{font-size:28px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .grain,.mist,.koma .lines,.sound::after{animation:none!important}
+    .js .bleed{opacity:1;filter:none;transform:none;transition:none}
+    .js .stroke,.js .spine .bar{clip-path:none;transition:none}
+    .lid,.eye-slot.closed .lid{transition:none}
+    .shuin li.stamp,.tanzaku li.new{animation:none}
+    .toast{transition:opacity .2s}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#ch-about">Skip to the page</a>
+
+<svg class="defs" aria-hidden="true" focusable="false">
+  <filter id="rough" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="4" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="7"/>
+  </filter>
+  <filter id="rough-s" x="-10%" y="-20%" width="120%" height="140%">
+    <feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="9" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="3"/>
+  </filter>
+  <filter id="dry" x="-5%" y="-60%" width="110%" height="220%">
+    <feTurbulence type="fractalNoise" baseFrequency=".012 .8" numOctaves="2" seed="7" result="streak"/>
+    <feColorMatrix in="streak" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -11 6.6" result="mask"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="2" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="6" result="d"/>
+    <feComposite in="d" in2="mask" operator="in"/>
+  </filter>
+  <filter id="dry-v" x="-60%" y="-5%" width="220%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency=".8 .012" numOctaves="2" seed="3" result="streak"/>
+    <feColorMatrix in="streak" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -11 6.8" result="mask"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="6" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="5" result="d"/>
+    <feComposite in="d" in2="mask" operator="in"/>
+  </filter>
+  <filter id="stamp" x="-15%" y="-15%" width="130%" height="130%">
+    <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="5" result="spk"/>
+    <feColorMatrix in="spk" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -7 4.8" result="mask"/>
+    <feComposite in="SourceGraphic" in2="mask" operator="in"/>
+  </filter>
+  <filter id="mistblur" x="-30%" y="-100%" width="160%" height="300%"><feGaussianBlur stdDeviation="7"/></filter>
+  <symbol id="brushline" viewBox="0 0 600 14" preserveAspectRatio="none">
+    <path d="M2,8 C80,2 190,11 300,6 C410,2 520,10 598,5 L598,9 C500,13 400,7 300,11 C180,14 90,8 2,11 Z" fill="currentColor" filter="url(#dry)"/>
+  </symbol>
+  <symbol id="brushdown" viewBox="0 0 16 120" preserveAspectRatio="none">
+    <path d="M5,2 C10,1 13,3 12,10 C10,45 11,80 9,118 L7,118 C6,80 4,45 3,10 C3,5 3,3 5,2 Z" fill="currentColor" filter="url(#dry-v)"/>
+  </symbol>
+  <symbol id="koi-shape" viewBox="0 0 120 40">
+    <path d="M5,20 C25,2 70,4 92,18 L116,6 C112,16 112,24 116,34 L92,22 C70,36 25,38 5,20 Z M48,7 l10,-7 l6,9 Z M50,33 l8,7 l6,-9 Z"/>
+  </symbol>
+</svg>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="pond" id="pond" aria-hidden="true">
+  <svg class="koi" viewBox="0 0 120 40"><use href="#koi-shape" class="fi"/><ellipse cx="38" cy="17" rx="11" ry="5" class="fp"/><ellipse cx="70" cy="22" rx="8" ry="4" class="fp"/><circle cx="16" cy="18" r="1.6" class="fp"/></svg>
+  <svg class="koi small" viewBox="0 0 120 40"><use href="#koi-shape" class="fi"/><ellipse cx="55" cy="18" rx="14" ry="5" class="fp"/></svg>
+</div>
+<div class="pond-top" id="pondTop"></div>
+
+<div class="book">
+
+  <aside class="ink" id="ink" aria-label="Cover">
+    <div class="splatter" id="splatter" aria-hidden="true"></div>
+    <svg class="sky" id="sky" viewBox="0 0 64 64" aria-hidden="true"></svg>
+    <div class="label weather" id="weather"><b lang="ja" id="weatherKanji">冬 · 雪</b><span id="weatherLine">brr! snow's falling.</span><br><span id="skyLine"></span></div>
+
+    <div class="nafuda" id="tag" data-status="loading">
+      <span class="cord" aria-hidden="true"></span><span class="knot" aria-hidden="true"></span>
+      <span class="streamer l" aria-hidden="true"></span><span class="streamer r" aria-hidden="true"></span>
+      <button class="slip" id="slip" type="button" aria-label="Chronia's Discord status: connecting. Tug the tag.">
+        <span class="who" lang="ja" aria-hidden="true">クロニア</span>
+        <span class="state" lang="ja" id="tagState" aria-hidden="true">接続中</span>
+        <span class="seal" lang="ja" aria-hidden="true">黒</span>
+        <span class="en" id="tagEn" aria-hidden="true">connecting</span>
+      </button>
+    </div>
+
+    <div class="eye-slot" id="eye" tabindex="0" role="img" aria-label="An ink drawing of an eye under dark bangs. Hold still on it for a staring contest.">
+      <!-- ARTWORK SLOT — replace this <svg> with Chronia's own artwork (an <img> works too) and keep the wrapper div.
+           If the new art has no #iris and .lid, pointer-follow and blinking switch themselves off. -->
+      <svg viewBox="0 0 320 380" aria-hidden="true" focusable="false">
+        <defs><clipPath id="eyeclip"><path d="M48,286 C80,244 186,232 238,272 C218,322 118,346 66,314 Z"/></clipPath></defs>
+        <g filter="url(#rough)">
+          <path class="fp" d="M-10,188 C60,170 180,165 290,176 L290,390 L-10,390 Z"/>
+          <g class="si" stroke-width="1.3" stroke-linecap="round" opacity=".8">
+            <path d="M70,340 l16,-12 M84,348 l18,-13 M100,354 l17,-12 M118,358 l15,-10 M205,330 l14,-11 M218,324 l12,-10"/>
+            <path d="M18,250 l14,-18 M26,262 l16,-20 M10,238 l10,-14"/>
+          </g>
+          <path class="si" d="M62,246 C100,214 180,208 228,236" fill="none" stroke-width="2.4" stroke-linecap="round"/>
+          <g clip-path="url(#eyeclip)">
+            <g id="iris">
+              <circle class="fi" cx="142" cy="284" r="43"/>
+              <circle class="sp" cx="142" cy="284" r="31" fill="none" stroke-width="1" stroke-dasharray="2 5" opacity=".7"/>
+              <circle class="fp" cx="124" cy="266" r="9"/>
+              <circle class="fp" cx="159" cy="300" r="4.5"/>
+              <g class="fp"><circle cx="150" cy="270" r="1.1"/><circle cx="132" cy="298" r="1"/><circle cx="165" cy="282" r=".9"/><circle cx="120" cy="288" r=".8"/><circle cx="146" cy="310" r="1"/></g>
+            </g>
+            <g class="lid">
+              <path class="fp" d="M20,110 H290 V296 C210,338 110,344 36,306 Z"/>
+              <path class="si" fill="none" stroke-width="4.5" stroke-linecap="round" d="M36,306 C110,344 210,338 290,296"/>
+              <path class="si" fill="none" stroke-width="2" stroke-linecap="round" d="M90,328 l-4,9 M130,335 l-2,10 M170,334 l1,10 M210,326 l4,9"/>
+            </g>
+          </g>
+          <path class="fi" d="M34,292 C70,232 190,220 244,270 C250,276 256,286 258,296 C236,262 190,244 140,246 C96,248 62,266 34,292 Z"/>
+          <g class="si" fill="none" stroke-width="2.6" stroke-linecap="round">
+            <path d="M40,284 C26,282 14,274 6,262"/><path d="M48,274 C36,268 28,258 24,246"/><path d="M60,264 C52,256 48,246 48,236"/><path d="M250,280 C262,282 272,290 278,300"/>
+          </g>
+          <path class="si" d="M64,316 C110,346 196,340 236,300" fill="none" stroke-width="2.2" stroke-linecap="round"/>
+          <path class="si" d="M150,338 C176,338 204,326 224,310" fill="none" stroke-width="4" stroke-linecap="round"/>
+          <path class="fi" d="M-10,-10 H330 V390 H276 C270,330 262,262 268,198 L252,322 L238,190 L214,238 L198,186 L170,262 L148,182 L120,226 L102,180 L66,274 L50,186 L24,238 L-10,196 Z"/>
+          <g class="sp" fill="none" stroke-linecap="round" opacity=".75">
+            <path d="M60,190 L66,252" stroke-width="1.2"/><path d="M160,192 L169,244" stroke-width="1"/><path d="M244,200 L251,296" stroke-width="1.3"/>
+            <path d="M286,210 C292,270 290,320 296,372" stroke-width="1.6" stroke-dasharray="26 9 40 14"/>
+            <path d="M302,180 C306,250 304,310 310,376" stroke-width="1" stroke-dasharray="50 12 18 8"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </aside>
+
+  <main class="pages" id="pages">
+
+    <section class="chapter" id="ch-about" aria-labelledby="h-about">
+      <header class="spine bleed">
+        <span class="num" lang="ja" aria-hidden="true">壱</span>
+        <h2 id="h-about"><span lang="ja">自己紹介</span><span class="sr-only"> — about</span></h2>
+        <svg class="bar" aria-hidden="true"><use href="#brushdown"/></svg>
+        <span class="label" aria-hidden="true">about</span>
+      </header>
+      <div class="body">
+        <div class="me bleed">
+          <div class="portrait">
+            <div class="frame" id="avatarFrame"><span lang="ja" aria-hidden="true">墨</span></div>
+            <span id="handle">@chronia_loves_you</span>
+          </div>
+          <p class="hello">Hello, I'm Chronia.</p>
+        </div>
+        <div class="label kicker bleed"><span lang="ja">クロニアです</span> — a small corner of the internet</div>
+        <svg class="stroke" aria-hidden="true"><use href="#brushline"/></svg>
+        <div class="bleed">
+          <p>I'm <em>Chronia</em> — a hobby developer, occasional night owl, and professional tab hoarder from somewhere on the internet.</p>
+          <ul class="facts">
+            <li>I like games, code, and small web pages with too many buttons.</li>
+            <li>I keep far too many tabs open.</li>
+            <li>I'm usually awake when I shouldn't be.</li>
+            <li>The paper tag hanging on its cord is my Discord status, live. Give it a tug.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="ch-now" aria-labelledby="h-now">
+      <header class="spine bleed">
+        <span class="num" lang="ja" aria-hidden="true">弐</span>
+        <h2 id="h-now"><span lang="ja">只今</span><span class="sr-only"> — right now</span></h2>
+        <svg class="bar" aria-hidden="true"><use href="#brushdown"/></svg>
+        <span class="label" aria-hidden="true">now</span>
+      </header>
+      <div class="body">
+        <div class="koma bleed">
+          <div class="big">
+            <div class="shout" lang="ja" id="nowVerb" aria-hidden="true">静寂</div>
+            <div class="tate"><span id="nowName">nothing right now</span><br><span class="label" id="nowDetail"></span><br><span class="label" id="nowTime"></span></div>
+            <div class="tone" aria-hidden="true"></div>
+          </div>
+          <div class="cell dark" id="nowSide">
+            <div class="lines" aria-hidden="true"></div>
+            <span class="label" id="sideLabel">aside · 傍</span>
+            <b id="sideMain" lang="ja">無</b>
+            <span id="sideSub">no custom status</span>
+          </div>
+          <div class="cell">
+            <span class="label">devices · 機</span>
+            <b id="devMain" lang="ja">—</b>
+            <div class="devs">
+              <svg viewBox="0 0 24 24" id="devDesktop" role="img" aria-label="Desktop: inactive"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M9 20h6M12 16v4"/></svg>
+              <svg viewBox="0 0 24 24" id="devMobile" role="img" aria-label="Phone: inactive"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg>
+              <svg viewBox="0 0 24 24" id="devWeb" role="img" aria-label="Browser: inactive"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
+            </div>
+          </div>
+        </div>
+        <p class="label kicker bleed" id="nowNote">live from lanyard — updates the moment discord does</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="ch-works" aria-labelledby="h-works" hidden>
+      <header class="spine bleed">
+        <span class="num" lang="ja" aria-hidden="true">参</span>
+        <h2 id="h-works"><span lang="ja">作品</span><span class="sr-only"> — works</span></h2>
+        <svg class="bar" aria-hidden="true"><use href="#brushdown"/></svg>
+        <span class="label" aria-hidden="true">works</span>
+      </header>
+      <div class="body"><ul class="works bleed" id="worksList"></ul></div>
+    </section>
+
+    <section class="chapter" id="ch-guestbook" aria-labelledby="h-guestbook">
+      <header class="spine bleed">
+        <span class="num" lang="ja" aria-hidden="true">参</span>
+        <h2 id="h-guestbook"><span lang="ja">芳名帳</span><span class="sr-only"> — guestbook</span></h2>
+        <svg class="bar" aria-hidden="true"><use href="#brushdown"/></svg>
+        <span class="label" aria-hidden="true">guestbook</span>
+      </header>
+      <div class="body">
+        <div class="bleed">
+          <div class="seg" role="tablist" aria-label="Guestbook sections">
+            <button type="button" role="tab" id="tabNotes" aria-selected="true" aria-controls="panelNotes"><span lang="ja">言葉</span><small>notes</small></button>
+            <button type="button" role="tab" id="tabSongs" aria-selected="false" aria-controls="panelSongs" tabindex="-1"><span lang="ja">歌</span><small>songs</small></button>
+          </div>
+          <p>Leave a note or put a song on the list. Each one is read before it's hung up, and it shows on my pixel page too.</p>
+        </div>
+
+        <div id="panelNotes" role="tabpanel" aria-labelledby="tabNotes">
+          <ul class="tanzaku" id="notesList" aria-label="Approved notes"></ul>
+          <div class="pager"><button type="button" data-pager="notes" data-dir="1" hidden>older · <span lang="ja">古</span></button><button type="button" data-pager="notes" data-dir="-1" hidden>newer · <span lang="ja">新</span></button></div>
+          <form class="write" id="noteForm" novalidate>
+            <div class="f"><label for="noteUser">name · <span lang="ja">名</span></label><input id="noteUser" maxlength="24" autocomplete="nickname" required><span class="count" id="noteUserCount" aria-hidden="true">0 / 24</span></div>
+            <div class="f wide"><label for="noteComment">note · <span lang="ja">言葉</span></label><textarea id="noteComment" maxlength="280" rows="1" required></textarea><span class="count" id="noteCommentCount" aria-hidden="true">0 / 280</span></div>
+            <button type="submit" class="seal-btn"><span lang="ja">封</span> seal it</button>
+            <p class="form-status" id="noteStatus" role="status"></p>
+          </form>
+        </div>
+
+        <div id="panelSongs" role="tabpanel" aria-labelledby="tabSongs" hidden>
+          <ul class="tanzaku" id="songsList" aria-label="Approved songs"></ul>
+          <div class="pager"><button type="button" data-pager="songs" data-dir="1" hidden>older · <span lang="ja">古</span></button><button type="button" data-pager="songs" data-dir="-1" hidden>newer · <span lang="ja">新</span></button></div>
+          <form class="write" id="songForm" novalidate>
+            <div class="f"><label for="songArtist">artist · <span lang="ja">歌手</span></label><input id="songArtist" maxlength="60" autocomplete="off" required role="combobox" aria-autocomplete="list" aria-controls="songSuggest" aria-expanded="false"><span class="count" id="songArtistCount" aria-hidden="true">0 / 60</span></div>
+            <div class="f wide"><label for="songTitle">title · <span lang="ja">曲名</span></label><input id="songTitle" maxlength="80" autocomplete="off" required role="combobox" aria-autocomplete="list" aria-controls="songSuggest" aria-expanded="false"><span class="count" id="songTitleCount" aria-hidden="true">0 / 80</span>
+              <div class="suggest" id="songSuggest" role="listbox" aria-label="Song matches" hidden></div></div>
+            <button type="submit" class="seal-btn"><span lang="ja">封</span> seal it</button>
+            <p class="form-status" id="songStatus" role="status"></p>
+          </form>
+        </div>
+
+        <p class="closed-book" id="bookClosed" hidden><span lang="ja">閉館</span> — the book is closed right now.<small>The guestbook couldn't be reached. Try again a little later.</small></p>
+      </div>
+    </section>
+
+    <section class="chapter" id="ch-seals" aria-labelledby="h-seals">
+      <header class="spine bleed">
+        <span class="num" lang="ja" aria-hidden="true">四</span>
+        <h2 id="h-seals"><span lang="ja">朱印帳</span><span class="sr-only"> — secrets</span></h2>
+        <svg class="bar" aria-hidden="true"><use href="#brushdown"/></svg>
+        <span class="label" aria-hidden="true">secrets</span>
+      </header>
+      <div class="body bleed">
+        <ul class="shuin" id="shuin" aria-label="Seal book"></ul>
+        <p class="hint" id="hint"></p>
+        <p class="found-list" id="foundList"></p>
+      </div>
+    </section>
+
+    <section class="chapter" id="ch-contact" aria-labelledby="h-contact">
+      <header class="spine bleed">
+        <span class="num" lang="ja" aria-hidden="true">伍</span>
+        <h2 id="h-contact"><span lang="ja">連絡</span><span class="sr-only"> — contact</span></h2>
+        <svg class="bar" aria-hidden="true"><use href="#brushdown"/></svg>
+        <span class="label" aria-hidden="true">contact</span>
+      </header>
+      <div class="body bleed">
+        <p>Discord is the fastest way to reach me.</p>
+        <div class="fuda" id="fuda">
+          <a href="https://discord.com/users/987815885702041610" target="_blank" rel="noopener noreferrer" aria-label="Discord"><span class="jp" lang="ja" aria-hidden="true">ディスコード</span><span class="label" aria-hidden="true">discord</span></a>
+          <a href="https://open.spotify.com/user/31mlgjgb7lw4vjyfwpmm6z2sgqde" target="_blank" rel="noopener noreferrer" aria-label="Spotify"><span class="jp" lang="ja" aria-hidden="true">スポティファイ</span><span class="label" aria-hidden="true">spotify</span></a>
+          <a href="https://x.com/Chronia69" target="_blank" rel="noopener noreferrer" aria-label="X"><span class="jp" lang="ja" aria-hidden="true">エックス</span><span class="label" aria-hidden="true">x</span></a>
+          <a href="https://www.roblox.com/users/502463017" target="_blank" rel="noopener noreferrer" aria-label="Roblox"><span class="jp" lang="ja" aria-hidden="true">ロブロックス</span><span class="label" aria-hidden="true">roblox</span></a>
+          <a href="https://steamcommunity.com/profiles/76561199448716750/" target="_blank" rel="noopener noreferrer" aria-label="Steam"><span class="jp" lang="ja" aria-hidden="true">スチーム</span><span class="label" aria-hidden="true">steam</span></a>
+        </div>
+      </div>
+    </section>
+
+    <svg class="range" viewBox="0 0 800 190" preserveAspectRatio="none" aria-hidden="true">
+      <g filter="url(#rough)">
+        <path class="fi" d="M0,150 L90,70 L150,118 L250,34 L340,120 L420,82 L520,140 L620,60 L700,116 L800,76 V190 H0 Z" opacity=".13"/>
+        <path class="fi" d="M0,170 L70,120 L160,160 L270,96 L360,158 L470,118 L560,166 L680,104 L800,150 V190 H0 Z" opacity=".3"/>
+      </g>
+      <g filter="url(#mistblur)">
+        <ellipse class="fp mist" cx="230" cy="140" rx="170" ry="12" opacity=".8"/>
+        <ellipse class="fp mist b" cx="590" cy="128" rx="150" ry="10" opacity=".75"/>
+      </g>
+      <g filter="url(#rough)">
+        <path class="fi" d="M0,182 C120,166 240,186 380,172 C520,160 660,184 800,170 V190 H0 Z"/>
+        <path class="fi" d="M96,178 l10,-48 l10,48 Z M120,180 l8,-36 l8,36 Z M604,176 l11,-54 l11,54 Z M632,178 l8,-34 l8,34 Z M648,180 l6,-24 l6,24 Z M330,178 l7,-30 l7,30 Z"/>
+      </g>
+    </svg>
+
+    <footer class="colophon" id="colophon">
+      <span lang="ja">奥付</span> · colophon<br>
+      © 2026 <span lang="ja">クロニア</span> — printed in ink, paper and a little javascript.<br>
+      notes and songs are shared with <a href="https://chronia-bitch.github.io/chronia-profile/">the pixel kingdom</a>.
+    </footer>
+  </main>
+
+  <aside class="strip" aria-label="Title and chapters">
+    <div class="mark" lang="ja" aria-hidden="true">小・クロ</div>
+    <div class="label no" aria-hidden="true">KURONIA 001</div>
+    <div class="label box" aria-hidden="true">PRESENCE : LANYARD</div>
+    <div class="mid">
+      <h1 id="title"><span lang="ja" aria-hidden="true">クロニア</span><span class="sr-only">Kuronia — Chronia's page</span></h1>
+      <nav class="rail" id="rail" aria-label="Chapters"></nav>
+    </div>
+    <button class="sound" id="sound" type="button" aria-pressed="false" aria-label="Wind sound" title="wind"><span lang="ja" aria-hidden="true">音</span></button>
+    <div class="when" aria-label="Chronia's time, GMT+1"><span id="when" lang="ja" aria-hidden="true"></span><span class="label gmt" aria-hidden="true">GMT+1</span><span class="sr-only" id="whenSr"></span></div>
+    <svg class="orn" viewBox="0 0 74 22" aria-hidden="true">
+      <path class="fi" d="M2,11 L20,3 L16,11 L20,19 Z M72,11 L54,3 L58,11 L54,19 Z"/>
+      <circle class="si" cx="37" cy="11" r="9" fill="none" stroke-width="2.5"/>
+      <path class="fi" d="M28,11 A9,9 0 0 0 46,11 Z"/>
+    </svg>
+  </aside>
+
+</div>
+
+<canvas class="fx" id="fx" aria-hidden="true"></canvas>
+<div class="toast" id="toast" aria-hidden="true"><span class="k" id="toastK" lang="ja"></span><div><b id="toastName"></b><span>seal found · <span lang="ja">朱印</span></span></div></div>
+<p class="sr-only" id="live" aria-live="polite"></p>
+
+<script>
+/* kuronia-core:start — pure helpers, no DOM. Covered by smoke-test.mjs. */
+(function (global) {
+  "use strict";
+  var DIGITS = "〇一二三四五六七八九";
+
+  function kan(n) {
+    n = Math.floor(n);
+    if (!isFinite(n) || n < 0) return String(n);
+    if (n === 0) return "零";
+    if (n >= 100) return String(n).split("").map(function (c) { return DIGITS[+c]; }).join("");
+    if (n < 10) return DIGITS[n];
+    var t = Math.floor(n / 10), o = n % 10;
+    return (t > 1 ? DIGITS[t] : "") + "十" + (o ? DIGITS[o] : "");
+  }
+
+  function elapsed(ms) {
+    var mins = Math.floor(Math.max(0, ms) / 60000);
+    if (mins < 1) return { ja: "今", en: "just now" };
+    var h = Math.floor(mins / 60), m = mins % 60;
+    if (!h) return { ja: kan(m) + "分", en: m + " min" };
+    return { ja: kan(h) + "時間" + (m ? kan(m) + "分" : ""), en: h + " h" + (m ? " " + m + " min" : "") };
+  }
+
+  function seasonOf(date) {
+    var m = date.getMonth();
+    if (m === 11 || m <= 1) return "winter";
+    if (m <= 4) return "spring";
+    if (m <= 7) return "summer";
+    return "autumn";
+  }
+
+  function dressOf(date) {
+    var m = date.getMonth(), d = date.getDate();
+    if (m === 0 && d <= 3) return "newyear";
+    if ((m === 9 && d >= 15) || (m === 10 && d === 1)) return "harvest";
+    if (m === 11 && d >= 15) return "winter";
+    return null;
+  }
+
+  function isNight(date) { var h = date.getHours(); return h >= 19 || h < 6; }
+  function isOwlHour(date) { return date.getHours() < 5; }
+
+  var SYNODIC = 29.530588853;
+  var NEW_MOON_REF = Date.UTC(2000, 0, 6, 18, 14);
+  function moonPhase(date) {
+    var days = (date.getTime() - NEW_MOON_REF) / 864e5;
+    var age = days % SYNODIC;
+    if (age < 0) age += SYNODIC;
+    return age / SYNODIC;
+  }
+
+  function moonPath(p, cx, cy, r) {
+    var rx = Math.abs(Math.cos(2 * Math.PI * p)) * r;
+    var outer, inner;
+    if (p < 0.5) { outer = 1; inner = p < 0.25 ? 0 : 1; }
+    else { outer = 0; inner = p > 0.75 ? 1 : 0; }
+    var f = function (v) { return Math.round(v * 100) / 100; };
+    return "M" + cx + "," + (cy - r) + " A" + r + "," + r + " 0 0 " + outer + " " + cx + "," + (cy + r) +
+      " A" + f(rx) + "," + r + " 0 0 " + inner + " " + cx + "," + (cy - r) + " Z";
+  }
+
+  function moonName(p) {
+    if (p < 0.03 || p > 0.97) return { ja: "新月", en: "new moon" };
+    if (p < 0.22) return { ja: "三日月", en: "crescent" };
+    if (p < 0.28) return { ja: "上弦", en: "first quarter" };
+    if (p < 0.47) return { ja: "十三夜", en: "waxing gibbous" };
+    if (p < 0.53) return { ja: "満月", en: "full moon" };
+    if (p < 0.72) return { ja: "寝待月", en: "waning gibbous" };
+    if (p < 0.78) return { ja: "下弦", en: "last quarter" };
+    return { ja: "有明月", en: "waning crescent" };
+  }
+
+  var WEATHER = {
+    winter: { ja: "冬 · 雪", day: "brr! snow's falling.", night: "brr! snow's falling." },
+    spring: { ja: "春 · 雨", day: "soft rain today.", night: "soft rain tonight." },
+    summer: { ja: "夏 · 凪", day: "a still, warm day.", night: "a still, warm night." },
+    autumn: { ja: "秋 · 風", day: "leaves on the wind.", night: "leaves on the wind." }
+  };
+
+  /* Chronia's clock is fixed at GMT+1 regardless of the visitor's zone. */
+  function chroniaTime(nowMs) {
+    var t = new Date(nowMs + 3600e3);
+    var week = "日月火水木金土";
+    return {
+      ja: "令和" + kan(t.getUTCFullYear() - 2018) + "年" + kan(t.getUTCMonth() + 1) + "月" + kan(t.getUTCDate()) + "日",
+      ja2: week[t.getUTCDay()] + "曜 " + kan(t.getUTCHours()) + "時" + kan(t.getUTCMinutes()) + "分",
+      en: String(t.getUTCHours()).padStart(2, "0") + ":" + String(t.getUTCMinutes()).padStart(2, "0") + " GMT+1"
+    };
+  }
+
+  var STATUS = {
+    online: { ja: "在席", en: "online" },
+    idle: { ja: "離席", en: "idle" },
+    dnd: { ja: "取込中", en: "do not disturb" },
+    offline: { ja: "不在", en: "offline" }
+  };
+
+  var VERBS = {
+    0: { ja: "遊戯中", en: "playing" },
+    1: { ja: "配信中", en: "streaming" },
+    2: { ja: "聴取中", en: "listening to" },
+    3: { ja: "鑑賞中", en: "watching" },
+    5: { ja: "対戦中", en: "competing in" }
+  };
+  function verbOf(type) { return VERBS[type] || { ja: "活動中", en: "doing" }; }
+
+  function realActivities(data) {
+    return ((data && data.activities) || []).filter(function (a) {
+      return a && a.type !== 4 && !/custom/i.test(String(a.name || "")) && !/custom/i.test(String(a.id || ""));
+    });
+  }
+  function isMusic(a) { return !!a && (a.type === 2 || /spotify/i.test(String(a.name || ""))); }
+  function startOf(a) { return a && a.timestamps && Number(a.timestamps.start) || null; }
+
+  function spotifyTrack(data) {
+    if (data && data.listening_to_spotify && data.spotify) {
+      var s = data.spotify;
+      var song = typeof s.song === "string" ? { title: s.song } : (s.song || {});
+      var title = String(song.title || s.title || "").trim();
+      var artist = String(song.artist || s.artist || "").trim();
+      var start = s.timestamps && Number(s.timestamps.start) || null;
+      if (title || artist) return { title: title || "Unknown track", artist: artist, start: start };
+    }
+    var a = realActivities(data).find(function (x) { return /spotify/i.test(String(x.name || "")); });
+    if (!a) return null;
+    var meta = a.metadata || {};
+    var t = String(a.details || meta.title || meta.name || "").trim();
+    var ar = String(a.state || meta.artist || meta.artists || "").trim();
+    if (!t && !ar) return null;
+    return { title: t || "Unknown track", artist: ar, start: startOf(a) };
+  }
+
+  function customStatus(data) {
+    var c = ((data && data.activities) || []).find(function (a) { return a && a.type === 4; });
+    var text = c ? String(c.state || "").trim() : "";
+    return text || null;
+  }
+
+  /* A game (or any non-music activity) takes the big panel; music moves aside.
+     Music gets the big panel only when it is the only activity. Custom status never counts. */
+  function pickNow(data) {
+    var acts = realActivities(data);
+    var music = spotifyTrack(data);
+    if (!music) {
+      var m = acts.find(function (a) { return a.type === 2; });
+      if (m) music = { title: String(m.details || m.name || "something").trim(), artist: String(m.state || "").trim(), start: startOf(m) };
+    }
+    var other = acts.find(function (a) { return !isMusic(a); });
+    var main = null;
+    if (other) {
+      main = { type: other.type, name: String(other.name || "Something"), detail: [other.details, other.state].filter(Boolean).join(" · "), start: startOf(other) };
+    } else if (music) {
+      main = { type: 2, name: music.title, detail: music.artist ? "by " + music.artist : "", start: music.start };
+      music = null;
+    }
+    return { main: main, music: music, custom: customStatus(data) };
+  }
+
+  /* Guestbook rules shared with the pixel site (profile/index.html, scroll-core). */
+  var LIMITS = { username: 24, comment: 280, artist: 60, title: 80, album: 120 };
+  function clean(value, max) {
+    var text = String(value === null || value === undefined ? "" : value).trim();
+    return text && text.length <= max ? text : null;
+  }
+  function optional(value, max) {
+    if (value === null || value === undefined || value === "") return "";
+    return clean(value, max) || null;
+  }
+  function normalizeRow(raw) {
+    if (!raw || typeof raw !== "object") return null;
+    var id = typeof raw.id === "string" ? raw.id.trim() : "";
+    var kind = raw.kind === "note" || raw.kind === "song" ? raw.kind : null;
+    var status = raw.status === "approved" || raw.status === "pending" ? raw.status : null;
+    if (!id || !kind || !status) return null;
+    var ts = Date.parse(raw.created_at);
+    var row = { id: id, kind: kind, status: status, createdAt: isFinite(ts) ? ts : 0, username: "", comment: "", artist: "", title: "", album: "" };
+    if (kind === "note") {
+      row.username = clean(raw.username, LIMITS.username);
+      row.comment = clean(raw.comment, LIMITS.comment);
+      return row.username && row.comment ? row : null;
+    }
+    row.artist = clean(raw.artist, LIMITS.artist);
+    row.title = clean(raw.title, LIMITS.title);
+    var album = optional(raw.album, LIMITS.album);
+    if (!row.artist || !row.title || album === null) return null;
+    row.album = album;
+    return row;
+  }
+  /* The insert payload never carries status, id or created_at: the database
+     defaults new rows to pending, and RLS forbids reading them back. */
+  function makeInsert(kind, fields) {
+    fields = fields || {};
+    if (kind === "note") {
+      var u = clean(fields.username, LIMITS.username), c = clean(fields.comment, LIMITS.comment);
+      return u && c ? { kind: "note", username: u, comment: c, artist: null, title: null, album: null } : null;
+    }
+    if (kind === "song") {
+      var ar = clean(fields.artist, LIMITS.artist), ti = clean(fields.title, LIMITS.title);
+      var al = optional(fields.album, LIMITS.album);
+      if (!ar || !ti || al === null) return null;
+      return { kind: "song", username: null, comment: null, artist: ar, title: ti, album: al || null };
+    }
+    return null;
+  }
+
+  global.KuroniaCore = {
+    kan: kan, elapsed: elapsed, seasonOf: seasonOf, dressOf: dressOf, isNight: isNight, isOwlHour: isOwlHour,
+    moonPhase: moonPhase, moonPath: moonPath, moonName: moonName, WEATHER: WEATHER, chroniaTime: chroniaTime,
+    STATUS: STATUS, verbOf: verbOf, realActivities: realActivities, spotifyTrack: spotifyTrack, pickNow: pickNow,
+    LIMITS: LIMITS, clean: clean, normalizeRow: normalizeRow, makeInsert: makeInsert
+  };
+})(window);
+/* kuronia-core:end */
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js" integrity="sha384-7i/4BYWz4Mn+lJfg2HWfEPfZQ7tmFKF3CTSKlXBpxWjNlLjcg+T6smpHG4gLmU1u" crossorigin="anonymous"></script>
+
+<script>
+(function () {
+  "use strict";
+  var K = window.KuroniaCore;
+  var $ = function (id) { return document.getElementById(id); };
+  var root = document.documentElement;
+  var motionQuery = matchMedia("(prefers-reduced-motion: reduce)");
+  var still = motionQuery.matches;
+  var live = $("live");
+
+  function announce(text) {
+    live.textContent = "";
+    setTimeout(function () { live.textContent = text; }, 60);
+  }
+  function rand(a, b) { return a + Math.random() * (b - a); }
+
+  /* ---------------- works (fill this list to show the chapter) ---------------- */
+  /* Each entry: { name: "Project", line: "One line about it.", year: "令和八年", url: "https://…" (optional) } */
+  var WORKS = [];
+  if (WORKS.length) {
+    var wl = $("worksList");
+    WORKS.forEach(function (w) {
+      var li = document.createElement("li");
+      var d = document.createElement("div");
+      var b = document.createElement(w.url ? "a" : "b");
+      b.textContent = w.name;
+      if (w.url) { b.href = w.url; b.target = "_blank"; b.rel = "noopener noreferrer"; b.style.fontWeight = "800"; }
+      var s = document.createElement("span"); s.textContent = w.line || "";
+      d.appendChild(b); d.appendChild(s);
+      var y = document.createElement("span"); y.className = "label"; y.textContent = w.year || ""; y.lang = "ja";
+      li.appendChild(d); li.appendChild(y); wl.appendChild(li);
+    });
+    $("ch-works").hidden = false;
+  }
+
+  /* ---------------- chapters: numerals + rail ---------------- */
+  var NUMS = ["壱", "弐", "参", "四", "伍", "六", "七"];
+  var chapters = Array.prototype.filter.call(document.querySelectorAll(".chapter"), function (c) { return !c.hidden; });
+  var rail = $("rail");
+  var dots = [];
+  chapters.forEach(function (c, i) {
+    c.querySelector(".num").textContent = NUMS[i];
+    var a = document.createElement("a");
+    a.href = "#" + c.id;
+    a.setAttribute("aria-label", c.querySelector("h2").textContent.replace(/\s+/g, " ").trim());
+    var s = document.createElement("span"); s.lang = "ja"; s.setAttribute("aria-hidden", "true"); s.textContent = NUMS[i];
+    a.appendChild(s); rail.appendChild(a); dots.push(a);
+  });
+  function setCurrent(id) {
+    dots.forEach(function (d) {
+      if (d.getAttribute("href") === "#" + id) d.setAttribute("aria-current", "location");
+      else d.removeAttribute("aria-current");
+    });
+  }
+  setCurrent(chapters[0].id);
+  var chapterObserver = new IntersectionObserver(function (es) {
+    es.forEach(function (en) { if (en.isIntersecting) setCurrent(en.target.id); });
+  }, { rootMargin: "-45% 0px -45% 0px" });
+  chapters.forEach(function (c) { chapterObserver.observe(c); });
+
+  /* ---------------- ink bleed reveals ---------------- */
+  var revealTargets = document.querySelectorAll(".bleed, .stroke");
+  if (still || !("IntersectionObserver" in window)) {
+    revealTargets.forEach(function (el) { el.classList.add("in"); });
+  } else {
+    var revealObserver = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("in"); revealObserver.unobserve(en.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    revealTargets.forEach(function (el) { revealObserver.observe(el); });
+  }
+
+  /* ---------------- clock (Chronia's time, GMT+1) ---------------- */
+  function tickClock() {
+    var t = K.chroniaTime(Date.now());
+    $("when").innerHTML = "";
+    $("when").appendChild(document.createTextNode(t.ja));
+    $("when").appendChild(document.createElement("br"));
+    $("when").appendChild(document.createTextNode(t.ja2));
+    $("whenSr").textContent = t.en;
+  }
+  tickClock(); setInterval(tickClock, 15000);
+
+  /* ---------------- ink splatter ---------------- */
+  (function () {
+    var sp = $("splatter");
+    for (var i = 0; i < 160; i++) {
+      var s = document.createElement("i");
+      var big = Math.random() < .06;
+      var w = big ? 2.5 + Math.random() * 2 : Math.random() * 1.4 + .4;
+      var x = Math.pow(Math.random(), 1.6) * 100;
+      s.style.cssText = "left:" + (100 - x) + "%;top:" + (Math.random() * 60) + "%;width:" + w + "px;height:" + (w * (big ? .7 + Math.random() * .6 : 1)) + "px;opacity:" + (Math.random() * .7 + .25);
+      sp.appendChild(s);
+    }
+  })();
+
+  /* ---------------- seasons, sky, weather ---------------- */
+  var env = {};
+  function applyEnvironment() {
+    var now = new Date();
+    env.season = K.seasonOf(now);
+    env.dress = K.dressOf(now);
+    env.night = K.isNight(now);
+    root.dataset.season = env.season;
+    if (env.dress) root.dataset.dress = env.dress; else delete root.dataset.dress;
+    var w = K.WEATHER[env.season];
+    $("weatherKanji").textContent = w.ja;
+    $("weatherLine").textContent = env.night ? w.night : w.day;
+    var sky = $("sky");
+    var ns = "http://www.w3.org/2000/svg";
+    while (sky.firstChild) sky.removeChild(sky.firstChild);
+    sky.classList.toggle("big", env.night && env.dress === "harvest");
+    if (env.night) {
+      var p = env.dress === "harvest" ? 0.5 : K.moonPhase(now);
+      var ring = document.createElementNS(ns, "circle");
+      ring.setAttribute("cx", "32"); ring.setAttribute("cy", "32"); ring.setAttribute("r", "27");
+      ring.setAttribute("class", "sp"); ring.setAttribute("fill", "none"); ring.setAttribute("stroke-width", "1"); ring.setAttribute("opacity", ".28");
+      var lit = document.createElementNS(ns, "path");
+      lit.setAttribute("d", K.moonPath(p, 32, 32, 27)); lit.setAttribute("class", "fp");
+      sky.appendChild(ring); sky.appendChild(lit);
+      var mn = K.moonName(p);
+      $("skyLine").textContent = "night · " + mn.en + " ";
+      var j = document.createElement("span"); j.lang = "ja"; j.textContent = mn.ja; $("skyLine").appendChild(j);
+    } else {
+      var sun = document.createElementNS(ns, "circle");
+      sun.setAttribute("cx", "32"); sun.setAttribute("cy", "32"); sun.setAttribute("r", "20");
+      sun.setAttribute("class", "sp"); sun.setAttribute("fill", "none"); sun.setAttribute("stroke-width", "3.5");
+      sky.appendChild(sun);
+      $("skyLine").textContent = "day · ";
+      var d = document.createElement("span"); d.lang = "ja"; d.textContent = "日"; $("skyLine").appendChild(d);
+    }
+    if (window.KuroniaFx) window.KuroniaFx.configure(env);
+    if (window.KuroniaFireflies) window.KuroniaFireflies.setNight(env.night);
+  }
+
+  /* ---------------- seals (secrets) ---------------- */
+  var SECRETS = [
+    { id: "festival", k: "祭", name: "Festival Goer", hint: "The page dresses up on a few days of the year: New Year, late October and late December." },
+    { id: "owl", k: "梟", name: "Night Owl", hint: "Some visitors only come between midnight and dawn." },
+    { id: "time", k: "刻", name: "Time Bender", hint: "Write this page's name with your keys, or tap the title five times quickly." },
+    { id: "firefly", k: "蛍", name: "Firefly Keeper", hint: "When night falls, six small lights wander the ink." },
+    { id: "koi", k: "鯉", name: "Golden Hour", hint: "One koi is not like the others. Be quick." },
+    { id: "eye", k: "眼", name: "Staring Contest", hint: "Hold still and look it in the eye." },
+    { id: "bell", k: "札", name: "Bell Ringer", hint: "The tag on its cord can take a hard tug." },
+    { id: "kin", k: "同", name: "Kindred Spirit", hint: "Drop by while Chronia is playing or listening to something." },
+    { id: "scribe", k: "筆", name: "Scribe", hint: "Leave something in the guestbook." },
+    { id: "reader", k: "巻", name: "Reader", hint: "Read all the way to the colophon." }
+  ];
+  var SEAL_KEY = "kuronia.seals.v1";
+  var seals = {};
+  try { seals = JSON.parse(localStorage.getItem(SEAL_KEY) || "{}") || {}; } catch (e) { seals = {}; }
+  function saveSeals() { try { localStorage.setItem(SEAL_KEY, JSON.stringify(seals)); } catch (e) {} }
+
+  function renderSeals(fresh) {
+    var ul = $("shuin");
+    ul.innerHTML = "";
+    var found = [];
+    SECRETS.forEach(function (s) {
+      var li = document.createElement("li");
+      li.lang = "ja";
+      if (seals[s.id]) {
+        li.className = "got" + (fresh === s.id ? " stamp" : "");
+        li.textContent = s.k;
+        li.setAttribute("aria-label", s.name + ": found");
+        li.title = s.name;
+        found.push(s.name);
+      } else {
+        li.textContent = "未";
+        li.setAttribute("aria-label", "Not found yet");
+      }
+      ul.appendChild(li);
+    });
+    var next = SECRETS.find(function (s) { return !seals[s.id]; });
+    var count = found.length;
+    $("hint").innerHTML = "";
+    var em = document.createElement("em");
+    em.lang = "ja"; em.textContent = K.kan(count) + " / 十";
+    $("hint").appendChild(em);
+    $("hint").appendChild(document.createTextNode(next ? " — " + next.hint : " — every seal is stamped. Thank you for looking so closely."));
+    $("foundList").textContent = count ? "found: " + found.join(" · ") : "";
+  }
+
+  var toastTimer = 0;
+  function findSeal(id) {
+    if (seals[id]) return;
+    var s = SECRETS.find(function (x) { return x.id === id; });
+    if (!s) return;
+    seals[id] = Date.now();
+    saveSeals();
+    renderSeals(id);
+    $("toastK").textContent = s.k;
+    $("toastName").textContent = s.name;
+    $("toast").classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { $("toast").classList.remove("show"); }, 3800);
+    announce("Seal found: " + s.name + ".");
+    if (window.KuroniaSound) window.KuroniaSound.chime(1);
+  }
+  renderSeals();
+
+  /* ---------------- presence (Lanyard) ---------------- */
+  var USER_ID = "987815885702041610";
+  var ENDPOINT = "https://api.lanyard.rest/v1/users/" + USER_ID;
+  var SOCKET_URL = "wss://api.lanyard.rest/socket";
+  var lastStatus = null;
+  var nowStart = null;
+
+  function avatarUrl(user) {
+    var hash = user && user.avatar;
+    if (typeof hash === "string" && /^(a_)?[a-f0-9]{32}$/i.test(hash)) {
+      return "https://cdn.discordapp.com/avatars/" + USER_ID + "/" + hash + ".png?size=256";
+    }
+    return null;
+  }
+
+  function setTag(status) {
+    var st = K.STATUS[status] || { ja: "不明", en: "unknown" };
+    $("tag").dataset.status = status;
+    $("tagState").textContent = st.ja;
+    $("tagEn").textContent = st.en;
+    $("slip").setAttribute("aria-label", "Chronia's Discord status: " + st.en + ". Tug the tag.");
+    var eye = $("eye");
+    eye.classList.toggle("closed", status === "offline");
+  }
+
+  function renderNow(data) {
+    var now = K.pickNow(data);
+    if (now.main) {
+      var v = K.verbOf(now.main.type);
+      $("nowVerb").textContent = v.ja;
+      $("nowName").textContent = now.main.name;
+      $("nowDetail").textContent = v.en + (now.main.detail ? " · " + now.main.detail : "");
+      nowStart = now.main.start;
+      findSeal("kin");
+    } else {
+      $("nowVerb").textContent = "静寂";
+      $("nowName").textContent = "nothing right now";
+      $("nowDetail").textContent = "quiet";
+      nowStart = null;
+    }
+    tickElapsed();
+
+    if (now.music) {
+      $("sideLabel").textContent = "also listening · 聴";
+      $("sideMain").textContent = now.music.title; $("sideMain").lang = "";
+      $("sideSub").textContent = now.music.artist ? "by " + now.music.artist : "";
+    } else if (now.custom) {
+      $("sideLabel").textContent = "custom status · 一言";
+      $("sideMain").textContent = now.custom; $("sideMain").lang = "";
+      $("sideSub").textContent = "";
+    } else {
+      $("sideLabel").textContent = "aside · 傍";
+      $("sideMain").textContent = "無"; $("sideMain").lang = "ja";
+      $("sideSub").textContent = "no custom status";
+    }
+
+    var devs = [["desktop", "devDesktop", "机上", "Desktop"], ["mobile", "devMobile", "携帯", "Phone"], ["web", "devWeb", "網", "Browser"]];
+    var main = "不在";
+    devs.slice().reverse().forEach(function (d) {
+      var on = !!data["active_on_discord_" + d[0]];
+      $(d[1]).classList.toggle("on", on);
+      $(d[1]).setAttribute("aria-label", d[3] + ": " + (on ? "active" : "inactive"));
+      if (on) main = d[2];
+    });
+    $("devMain").textContent = main;
+  }
+
+  function tickElapsed() {
+    if (!nowStart) { $("nowTime").textContent = ""; return; }
+    var e = K.elapsed(Date.now() - nowStart);
+    $("nowTime").textContent = "";
+    $("nowTime").appendChild(document.createTextNode(e.en + " · "));
+    var j = document.createElement("span"); j.lang = "ja"; j.textContent = e.ja;
+    $("nowTime").appendChild(j);
+  }
+  setInterval(tickElapsed, 20000);
+
+  function render(data) {
+    var user = data.discord_user || {};
+    var status = K.STATUS[data.discord_status] ? data.discord_status : "offline";
+    setTag(status);
+    if (lastStatus && lastStatus !== status) announce("Chronia is now " + K.STATUS[status].en + ".");
+    lastStatus = status;
+
+    var url = avatarUrl(user);
+    var frame = $("avatarFrame");
+    if (url) {
+      var img = frame.querySelector("img");
+      if (!img) {
+        img = new Image();
+        img.alt = "Chronia's Discord avatar";
+        img.decoding = "async";
+        img.onload = function () { frame.innerHTML = ""; frame.appendChild(img); };
+      }
+      if (img.getAttribute("src") !== url) img.src = url;
+    }
+    if (user.username) $("handle").textContent = "@" + user.username;
+    renderNow(data);
+  }
+
+  function presenceUnavailable() {
+    if (lastStatus) return;
+    setTag("unknown");
+    $("tagEn").textContent = "unreachable";
+    $("nowNote").textContent = "lanyard can't be reached right now — trying again";
+  }
+
+  var socket = null, heartbeat = 0, reconnectTimer = 0, startupTimer = 0, reconnectDelay = 1000;
+  var hasPresence = false, restTried = false;
+
+  function loadREST() {
+    var ctrl = new AbortController();
+    var t = setTimeout(function () { ctrl.abort(); }, 12000);
+    fetch(ENDPOINT, { cache: "no-store", signal: ctrl.signal })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (j) { if (!j.success || !j.data) throw new Error("not found"); if (!hasPresence) render(j.data); })
+      .catch(presenceUnavailable)
+      .then(function () { clearTimeout(t); });
+  }
+  function restFallback() { if (hasPresence || restTried) return; restTried = true; loadREST(); }
+  function scheduleReconnect() {
+    if (reconnectTimer) return;
+    var d = reconnectDelay; reconnectDelay = Math.min(d * 2, 30000);
+    reconnectTimer = setTimeout(function () { reconnectTimer = 0; connect(); }, d);
+    restFallback();
+  }
+  function presenceFrom(msg) {
+    if (!msg || msg.op !== 0) return null;
+    var d = msg.d || {};
+    if (msg.t === "INIT_STATE") return d[USER_ID] || (d.discord_user && (!d.user_id || d.user_id === USER_ID) ? d : null);
+    if (msg.t === "PRESENCE_UPDATE") return !d.user_id || d.user_id === USER_ID ? d : null;
+    return null;
+  }
+  function connect() {
+    if (socket && (socket.readyState === 0 || socket.readyState === 1)) return;
+    clearInterval(heartbeat);
+    var ws;
+    try { ws = new WebSocket(SOCKET_URL); } catch (e) { scheduleReconnect(); return; }
+    socket = ws;
+    clearTimeout(startupTimer);
+    startupTimer = setTimeout(function () { if (!hasPresence) restFallback(); }, 8000);
+    ws.addEventListener("open", function () { reconnectDelay = 1000; });
+    ws.addEventListener("message", function (ev) {
+      var msg; try { msg = JSON.parse(ev.data); } catch (e) { return; }
+      if (msg.op === 1) {
+        var iv = Number(msg.d && msg.d.heartbeat_interval);
+        clearInterval(heartbeat);
+        heartbeat = setInterval(function () { if (ws.readyState === 1) ws.send(JSON.stringify({ op: 3 })); }, iv > 0 ? iv : 30000);
+        ws.send(JSON.stringify({ op: 2, d: { subscribe_to_id: USER_ID } }));
+        return;
+      }
+      var p = presenceFrom(msg);
+      if (p) {
+        hasPresence = true;
+        clearTimeout(startupTimer);
+        $("nowNote").textContent = "live from lanyard — updates the moment discord does";
+        render(p);
+      } else if (msg.op === 0 && msg.t === "INIT_STATE") restFallback();
+    });
+    ws.addEventListener("close", function () {
+      if (socket === ws) socket = null;
+      clearTimeout(startupTimer); clearInterval(heartbeat);
+      scheduleReconnect();
+    });
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible" && (!socket || socket.readyState !== 1)) {
+      clearTimeout(reconnectTimer); reconnectTimer = 0; reconnectDelay = 1000; connect();
+    }
+  });
+  connect();
+
+  /* ---------------- sound (off by default, never autoplays) ---------------- */
+  window.KuroniaSound = (function () {
+    var ctx = null, windGain = null, master = null, on = false;
+    function ensure() {
+      if (ctx) return;
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      ctx = new AC();
+      master = ctx.createGain(); master.gain.value = 0.8; master.connect(ctx.destination);
+      windGain = ctx.createGain(); windGain.gain.value = 0; windGain.connect(master);
+      var buf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+      var d = buf.getChannelData(0);
+      for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      var src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
+      var hp = ctx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 140;
+      var lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 620;
+      var gust = ctx.createGain(); gust.gain.value = 0.7;
+      src.connect(hp); hp.connect(lp); lp.connect(gust); gust.connect(windGain);
+      var lfo = ctx.createOscillator(); lfo.frequency.value = 0.06;
+      var amt = ctx.createGain(); amt.gain.value = 0.3;
+      lfo.connect(amt); amt.connect(gust.gain); lfo.start(); src.start();
+    }
+    function setOn(v) {
+      on = v;
+      ensure();
+      if (!ctx) return;
+      if (ctx.state === "suspended") ctx.resume();
+      windGain.gain.cancelScheduledValues(ctx.currentTime);
+      windGain.gain.setTargetAtTime(on ? 0.05 : 0, ctx.currentTime, on ? 0.6 : 0.2);
+      var b = $("sound");
+      b.setAttribute("aria-pressed", String(on));
+      b.title = on ? "wind: on" : "wind";
+    }
+    /* A small wind-bell (fūrin): two sine partials with a long decay. */
+    function chime(strength) {
+      if (!on || !ctx) return;
+      var t = ctx.currentTime;
+      [[1568, .09], [2093, .05], [3136, .025]].forEach(function (p, i) {
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = "sine"; o.frequency.value = p[0] * (1 + (Math.random() - .5) * .01);
+        g.gain.setValueAtTime(0, t);
+        g.gain.linearRampToValueAtTime(p[1] * (strength || 1), t + .005 + i * .002);
+        g.gain.exponentialRampToValueAtTime(.0001, t + 2.4 - i * .4);
+        o.connect(g); g.connect(master); o.start(t); o.stop(t + 2.5);
+      });
+    }
+    $("sound").addEventListener("click", function () { setOn(!on); });
+    return { chime: chime };
+  })();
+
+  /* ---------------- scroll gust (drives sway everywhere) ---------------- */
+  var gust = 0, gustSigned = 0, lastScrollY = scrollY, lastScrollT = performance.now();
+  addEventListener("scroll", function () {
+    var t = performance.now(), dt = Math.max(16, t - lastScrollT);
+    var v = (scrollY - lastScrollY) / dt * 1000;
+    lastScrollY = scrollY; lastScrollT = t;
+    var g = Math.min(1, Math.abs(v) / 2600);
+    if (g > gust) gust = g;
+    gustSigned = Math.max(-1, Math.min(1, v / 2600));
+  }, { passive: true });
+
+  /* ---------------- hanging tag (pendulum) ---------------- */
+  var tag = { th: 0, w: 0, drag: null, lastKick: -1e9 };
+  (function () {
+    var el = $("tag"), slip = $("slip");
+    var moved = false;
+    function pivot() {
+      var host = el.parentNode.getBoundingClientRect();
+      return { x: host.left + el.offsetLeft + el.offsetWidth / 2, y: host.top };
+    }
+    function angleTo(px, py) { var p = pivot(); return -Math.atan2(px - p.x, Math.max(10, py - p.y)); }
+    slip.addEventListener("pointerdown", function (e) {
+      slip.setPointerCapture(e.pointerId);
+      moved = false;
+      var a = angleTo(e.clientX, e.clientY);
+      tag.drag = { off: tag.th - a, x: e.clientX, y: e.clientY, t: performance.now(), prev: tag.th };
+    });
+    slip.addEventListener("pointermove", function (e) {
+      if (!tag.drag) return;
+      if (Math.abs(e.clientX - tag.drag.x) + Math.abs(e.clientY - tag.drag.y) > 5) moved = true;
+      var th = Math.max(-1.25, Math.min(1.25, angleTo(e.clientX, e.clientY) + tag.drag.off));
+      var t = performance.now(), dt = Math.max(8, t - tag.drag.t) / 1000;
+      tag.w = tag.w * .5 + ((th - tag.th) / dt) * .5;
+      tag.th = th; tag.drag.t = t;
+      if (still) el.style.transform = "rotate(" + tag.th + "rad)";
+    });
+    function release() {
+      if (!tag.drag) return;
+      tag.drag = null;
+      if (Math.abs(tag.w) > 4.2 || Math.abs(tag.th) > .75) ring();
+      if (still) { tag.th = 0; tag.w = 0; el.style.transform = ""; }
+    }
+    slip.addEventListener("pointerup", release);
+    slip.addEventListener("pointercancel", release);
+    slip.addEventListener("click", function (e) {
+      if (moved) { e.preventDefault(); moved = false; return; }
+      var t = performance.now();
+      var hard = t - tag.lastKick < 700;
+      tag.lastKick = t;
+      tag.w += (Math.random() < .5 ? -1 : 1) * (hard ? 5.5 : 2.2);
+      if (hard) ring();
+      else if (window.KuroniaSound) window.KuroniaSound.chime(.35);
+    });
+    function ring() {
+      if (window.KuroniaSound) window.KuroniaSound.chime(1);
+      findSeal("bell");
+    }
+  })();
+
+  function stepTag(dt, t) {
+    var el = $("tag");
+    if (!tag.drag) {
+      var wind = Math.sin(t * .9) * .22 + Math.sin(t * 2.3 + 1) * .08 + gustSigned * 2.2;
+      var acc = -9 * Math.sin(tag.th) - 1.1 * tag.w + wind;
+      tag.w += acc * dt;
+      tag.th += tag.w * dt;
+      tag.th = Math.max(-1.3, Math.min(1.3, tag.th));
+    }
+    el.style.transform = "rotate(" + tag.th.toFixed(4) + "rad)";
+  }
+
+  /* ---------------- eye: pointer follow, blink, staring contest ---------------- */
+  var eye = (function () {
+    var slot = $("eye"), iris = document.getElementById("iris"), lid = slot.querySelector(".lid");
+    var stare = { timer: 0, x: 0, y: 0, active: false };
+    var STARE_MS = 3800;
+    function blink() {
+      if (!lid || still) return;
+      slot.classList.add("blink");
+      setTimeout(function () { slot.classList.remove("blink"); }, 150);
+    }
+    function scheduleBlink() {
+      setTimeout(function () { if (!stare.active && !slot.classList.contains("closed")) blink(); scheduleBlink(); }, rand(3200, 7600));
+    }
+    if (lid) scheduleBlink();
+    if (iris) addEventListener("pointermove", function (e) {
+      var r = slot.getBoundingClientRect();
+      if (!r.width) return;
+      var dx = e.clientX - (r.left + r.width * .44), dy = e.clientY - (r.top + r.height * .75);
+      var d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 500);
+      iris.setAttribute("transform", "translate(" + (dx / d * 16 * k).toFixed(2) + " " + (dy / d * 7 * k).toFixed(2) + ")");
+    }, { passive: true });
+
+    function win() {
+      stare.active = false;
+      var wasClosed = slot.classList.contains("closed");
+      if (wasClosed) {
+        slot.classList.remove("closed");
+        setTimeout(function () { blink(); findSeal("eye"); setTimeout(function () { if (lastStatus === "offline") slot.classList.add("closed"); }, 900); }, 1000);
+      } else { blink(); findSeal("eye"); }
+    }
+    function startStare(x, y) {
+      clearTimeout(stare.timer);
+      stare.active = true; stare.x = x; stare.y = y;
+      stare.timer = setTimeout(win, STARE_MS);
+    }
+    function stopStare() { clearTimeout(stare.timer); stare.active = false; }
+    slot.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") startStare(e.clientX, e.clientY); });
+    slot.addEventListener("pointermove", function (e) {
+      if (!stare.active && e.pointerType === "mouse") { startStare(e.clientX, e.clientY); return; }
+      if (stare.active && Math.hypot(e.clientX - stare.x, e.clientY - stare.y) > 4) startStare(e.clientX, e.clientY);
+    });
+    slot.addEventListener("pointerleave", stopStare);
+    slot.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse") startStare(e.clientX, e.clientY); });
+    slot.addEventListener("pointerup", function (e) { if (e.pointerType !== "mouse") stopStare(); });
+    slot.addEventListener("contextmenu", function (e) { if (stare.active) e.preventDefault(); });
+    slot.addEventListener("focus", function () { startStare(-999, -999); });
+    slot.addEventListener("blur", stopStare);
+    slot.addEventListener("keydown", stopStare);
+    return { blink: blink };
+  })();
+
+  /* ---------------- Time Bender ---------------- */
+  (function () {
+    var buf = "";
+    function bend() {
+      root.classList.add("bent");
+      findSeal("time");
+      setTimeout(function () { root.classList.remove("bent"); }, 12000);
+    }
+    addEventListener("keydown", function (e) {
+      var tgt = e.target;
+      if (e.ctrlKey || e.metaKey || e.altKey || !e.key || e.key.length !== 1) return;
+      if (tgt && (tgt.tagName === "INPUT" || tgt.tagName === "TEXTAREA" || tgt.isContentEditable)) return;
+      buf = (buf + e.key.toLowerCase()).slice(-12);
+      if (/(chronia|kuronia)$/.test(buf)) { buf = ""; bend(); }
+    });
+    var taps = [];
+    $("title").addEventListener("click", function () {
+      var t = performance.now();
+      taps = taps.filter(function (x) { return t - x < 2500; });
+      taps.push(t);
+      if (taps.length >= 5) { taps = []; bend(); }
+    });
+  })();
+
+  /* ---------------- Reader + calendar seals ---------------- */
+  new IntersectionObserver(function (es, obs) {
+    es.forEach(function (en) { if (en.isIntersecting) { findSeal("reader"); obs.disconnect(); } });
+  }).observe($("colophon"));
+
+  /* ---------------- swaying strips and slips ---------------- */
+  var swayers = [];
+  function collectSwayers() {
+    swayers = [];
+    document.querySelectorAll(".tanzaku li:not(.empty)").forEach(function (el, i) {
+      swayers.push({ el: el, amp: 1.7, f: rand(.7, 1.1), ph: i * 1.7 + rand(0, 1), k: 1, lift: 0 });
+    });
+    document.querySelectorAll(".fuda a").forEach(function (el, i) {
+      swayers.push({ el: el, amp: .9, f: rand(.5, .8), ph: i * 2.1, k: 1, lift: 0, base: i % 2 ? 1.2 : -1.5, hover: true });
+    });
+  }
+  function stepSwayers(t) {
+    for (var i = 0; i < swayers.length; i++) {
+      var s = swayers[i];
+      var hovered = s.hover && s.el.matches(":hover, :focus-visible");
+      var targetK = hovered ? 0 : 1;
+      s.k += (targetK - s.k) * .12;
+      s.lift += ((hovered ? -6 : 0) - s.lift) * .15;
+      var a = (s.base || 0) * s.k + Math.sin(t * s.f + s.ph) * (s.amp + gust * 7) * s.k;
+      s.el.style.transform = "translateY(" + s.lift.toFixed(2) + "px) rotate(" + a.toFixed(3) + "deg)";
+    }
+  }
+  function staticSwayers() {
+    document.querySelectorAll(".fuda a").forEach(function (el, i) { el.style.transform = "rotate(" + (i % 2 ? 1.2 : -1.5) + "deg)"; });
+  }
+
+  /* ---------------- guestbook (shared Supabase table) ---------------- */
+  (function () {
+    var SUPABASE_URL = "https://kurfmdbdlvnruokmyvmj.supabase.co";
+    var SUPABASE_KEY = "sb_publishable_kAEjsWWG3ueDGCpmWj-AhA_Jz2L2cuH";
+    var TABLE = "scroll_entries";
+    var COLUMNS = "id,kind,status,created_at,username,comment,artist,title,album";
+    var client = null;
+    try {
+      if (window.supabase && typeof window.supabase.createClient === "function") {
+        client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+          auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
+        });
+      }
+    } catch (e) { client = null; }
+
+    var entries = { notes: [], songs: [] };
+    var page = { notes: 0, songs: 0 };
+    var loaded = false;
+    function perPage() { return innerWidth < 820 ? 5 : 7; }
+
+    function closeBook() {
+      $("bookClosed").hidden = false;
+      document.querySelectorAll("#noteForm button, #songForm button").forEach(function (b) { b.disabled = true; });
+      ["notesList", "songsList"].forEach(function (id) { $(id).innerHTML = ""; });
+    }
+
+    function strip(row, i, fresh) {
+      var li = document.createElement("li");
+      if (i % 3 === 2) li.className = "inv";
+      if (fresh) li.classList.add("new");
+      var p = document.createElement("p");
+      var b = document.createElement("b");
+      if (row.kind === "note") { p.textContent = row.comment; b.textContent = row.username; }
+      else { p.textContent = row.title; b.textContent = row.artist; }
+      var by = document.createElement("span"); by.className = "sr-only"; by.textContent = row.kind === "note" ? ", from " : ", by ";
+      li.appendChild(p); li.appendChild(by); li.appendChild(b);
+      return li;
+    }
+
+    function renderList(kind, fresh) {
+      var list = $(kind === "notes" ? "notesList" : "songsList");
+      var rows = entries[kind];
+      var n = perPage();
+      var pages = Math.max(1, Math.ceil(rows.length / n));
+      page[kind] = Math.min(page[kind], pages - 1);
+      list.innerHTML = "";
+      if (!rows.length) {
+        var li = document.createElement("li"); li.className = "empty";
+        var p = document.createElement("p");
+        p.textContent = loaded ? (kind === "notes" ? "no notes hung yet — be the first" : "no songs yet — add one") : "opening the book…";
+        li.appendChild(p); list.appendChild(li);
+      } else {
+        rows.slice(page[kind] * n, page[kind] * n + n).forEach(function (r, i) { list.appendChild(strip(r, i, fresh)); });
+      }
+      var older = document.querySelector('[data-pager="' + kind + '"][data-dir="1"]');
+      var newer = document.querySelector('[data-pager="' + kind + '"][data-dir="-1"]');
+      older.hidden = page[kind] >= pages - 1;
+      newer.hidden = page[kind] <= 0;
+      if (!still) collectSwayers();
+    }
+
+    document.querySelectorAll("[data-pager]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var kind = b.dataset.pager;
+        page[kind] += Number(b.dataset.dir);
+        renderList(kind, true);
+      });
+    });
+
+    function load() {
+      if (!client) { closeBook(); return; }
+      client.from(TABLE).select(COLUMNS).eq("status", "approved").order("created_at", { ascending: false }).limit(100)
+        .then(function (res) {
+          if (res.error) throw res.error;
+          var rows = (res.data || []).map(K.normalizeRow).filter(function (r) { return r && r.status === "approved"; })
+            .sort(function (a, b) { return b.createdAt - a.createdAt; });
+          entries.notes = rows.filter(function (r) { return r.kind === "note"; });
+          entries.songs = rows.filter(function (r) { return r.kind === "song"; });
+          loaded = true;
+          renderList("notes", true); renderList("songs", true);
+        })
+        .catch(function () { closeBook(); });
+    }
+    renderList("notes"); renderList("songs");
+    load();
+
+    /* tabs */
+    var tabs = [$("tabNotes"), $("tabSongs")];
+    function select(i) {
+      tabs.forEach(function (t, j) {
+        var on = i === j;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+        $(t.getAttribute("aria-controls")).hidden = !on;
+      });
+      if (!still) collectSwayers();
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { select(i); });
+      t.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          var n = (i + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+          select(n); tabs[n].focus();
+        }
+      });
+    });
+
+    /* counters */
+    [["noteUser", "noteUserCount", 24], ["noteComment", "noteCommentCount", 280], ["songArtist", "songArtistCount", 60], ["songTitle", "songTitleCount", 80]]
+      .forEach(function (c) {
+        $(c[0]).addEventListener("input", function () { $(c[1]).textContent = $(c[0]).value.length + " / " + c[2]; });
+      });
+
+    function setStatus(id, text, error) {
+      var n = $(id);
+      n.textContent = text;
+      if (error) n.setAttribute("data-error", ""); else n.removeAttribute("data-error");
+    }
+
+    function send(kind, fields, statusId, form, done) {
+      var payload = K.makeInsert(kind, fields);
+      if (!payload) {
+        setStatus(statusId, kind === "note" ? "Write a name and a note first." : "Write an artist and a title first.", true);
+        return;
+      }
+      if (!client) { setStatus(statusId, "The book is closed right now. Try again later.", true); return; }
+      var btn = form.querySelector("button[type=submit]");
+      btn.disabled = true;
+      setStatus(statusId, "sealing…");
+      client.from(TABLE).insert(payload).then(function (res) {
+        if (res.error) throw res.error;
+        setStatus(statusId, "Sent. It will hang here once it's been read and approved.");
+        done();
+        findSeal("scribe");
+        setTimeout(function () { btn.disabled = false; }, 15000);
+      }).catch(function () {
+        setStatus(statusId, "It didn't go through. Try again in a moment.", true);
+        btn.disabled = false;
+      });
+    }
+
+    $("noteForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      send("note", { username: $("noteUser").value, comment: $("noteComment").value }, "noteStatus", this, function () {
+        $("noteComment").value = ""; $("noteCommentCount").textContent = "0 / 280";
+      });
+    });
+
+    var album = "";
+    $("songForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      hideSuggest();
+      send("song", { artist: $("songArtist").value, title: $("songTitle").value, album: album }, "songStatus", this, function () {
+        $("songArtist").value = ""; $("songTitle").value = ""; album = "";
+        $("songArtistCount").textContent = "0 / 60"; $("songTitleCount").textContent = "0 / 80";
+      });
+    });
+
+    /* song suggestions (iTunes search, as on the pixel site) */
+    var box = $("songSuggest"), inputs = [$("songArtist"), $("songTitle")];
+    var results = [], index = -1, timer = 0, ctrl = null;
+    function hideSuggest() {
+      clearTimeout(timer); if (ctrl) { ctrl.abort(); ctrl = null; }
+      box.hidden = true; box.innerHTML = ""; results = []; index = -1;
+      inputs.forEach(function (i) { i.setAttribute("aria-expanded", "false"); i.removeAttribute("aria-activedescendant"); });
+    }
+    function mark(i) {
+      index = i;
+      Array.prototype.forEach.call(box.children, function (o, j) { o.setAttribute("aria-selected", String(j === i)); });
+      var act = box.children[i];
+      inputs.forEach(function (inp) { if (act && inp === document.activeElement) inp.setAttribute("aria-activedescendant", act.id); else inp.removeAttribute("aria-activedescendant"); });
+      if (act) act.scrollIntoView({ block: "nearest" });
+    }
+    function pick(i) {
+      var r = results[i]; if (!r) return;
+      $("songArtist").value = r.artist; $("songTitle").value = r.title; album = r.album || "";
+      $("songArtistCount").textContent = r.artist.length + " / 60"; $("songTitleCount").textContent = r.title.length + " / 80";
+      hideSuggest();
+    }
+    function show(list) {
+      results = list.slice(0, 6); box.innerHTML = ""; index = -1;
+      if (!results.length) { hideSuggest(); return; }
+      results.forEach(function (r, i) {
+        var o = document.createElement("div");
+        o.id = "songOpt" + i; o.setAttribute("role", "option"); o.setAttribute("aria-selected", "false");
+        o.textContent = r.artist + " — " + r.title;
+        if (r.album) { var s = document.createElement("small"); s.textContent = r.album; o.appendChild(s); }
+        o.addEventListener("mousedown", function (e) { e.preventDefault(); });
+        o.addEventListener("click", function () { pick(i); });
+        box.appendChild(o);
+      });
+      box.hidden = false;
+      inputs.forEach(function (i) { i.setAttribute("aria-expanded", "true"); });
+    }
+    function search() {
+      var term = ($("songTitle").value.trim() + " " + $("songArtist").value.trim()).trim();
+      if (term.length < 2) { hideSuggest(); return; }
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        if (ctrl) ctrl.abort();
+        var c = ctrl = new AbortController();
+        var q = new URLSearchParams({ term: term, media: "music", entity: "song", limit: "6", explicit: "No" }).toString();
+        fetch("https://itunes.apple.com/search?" + q, { signal: c.signal })
+          .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+          .then(function (d) {
+            if (c !== ctrl) return;
+            show((d && d.results || []).map(function (x) {
+              return { artist: String(x.artistName || "").trim().slice(0, 60), title: String(x.trackName || "").trim().slice(0, 80), album: String(x.collectionName || "").trim().slice(0, 120) };
+            }).filter(function (x) { return x.artist && x.title; }));
+          })
+          .catch(function () { if (c === ctrl) hideSuggest(); });
+      }, 280);
+    }
+    inputs.forEach(function (inp) {
+      inp.addEventListener("input", function () { album = ""; search(); });
+      inp.addEventListener("keydown", function (e) {
+        if (box.hidden) return;
+        if (e.key === "ArrowDown") { e.preventDefault(); mark((index + 1) % results.length); }
+        else if (e.key === "ArrowUp") { e.preventDefault(); mark((index - 1 + results.length) % results.length); }
+        else if (e.key === "Enter" && index >= 0) { e.preventDefault(); pick(index); }
+        else if (e.key === "Escape") { e.preventDefault(); hideSuggest(); }
+      });
+      inp.addEventListener("blur", function () { setTimeout(function () { if (inputs.indexOf(document.activeElement) < 0) hideSuggest(); }, 120); });
+    });
+
+    var lastWidthWide = innerWidth >= 820;
+    addEventListener("resize", function () {
+      var wide = innerWidth >= 820;
+      if (wide !== lastWidthWide) { lastWidthWide = wide; renderList("notes"); renderList("songs"); }
+    });
+  })();
+
+  /* ---------------- particles, birds (canvas over everything) ---------------- */
+  window.KuroniaFx = (function () {
+    var cv = $("fx"), ctx = cv.getContext("2d");
+    var W = 0, H = 0, DPR = 1;
+    var inkParts = [], pageParts = [], type = null, birds = null, nextBirds = 0;
+    var ptr = { x: -999, y: -999, vx: 0, vy: 0, t: 0 };
+    function resize() {
+      DPR = Math.min(2, devicePixelRatio || 1);
+      W = innerWidth; H = innerHeight;
+      cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    }
+    function make(region) {
+      var p = { x: Math.random(), y: rand(-20, H), ph: rand(0, 6.28), ox: 0, rot: rand(0, 6.28) };
+      if (type === "snow") { p.r = rand(.8, 2.6); p.vy = rand(18, 46) * (p.r / 2 + .4); p.sw = rand(6, 20); p.f = rand(.4, 1.1); p.a = rand(.45, .95); }
+      else if (type === "rain") { p.len = rand(9, 17); p.vy = rand(360, 560); p.a = rand(.25, .55); }
+      else if (type === "leaf") { p.r = rand(3.5, 6); p.vy = rand(22, 46); p.sw = rand(18, 40); p.f = rand(.3, .7); p.vr = rand(-1.6, 1.6); p.a = rand(.6, .95); }
+      p.region = region;
+      return p;
+    }
+    function configure(e) {
+      var counts = { winter: [70, 22], spring: [56, 20], summer: [0, 0], autumn: [16, 7] }[e.season];
+      type = { winter: "snow", spring: "rain", summer: null, autumn: "leaf" }[e.season];
+      if (e.dress === "winter" && type === "snow") counts = [115, 34];
+      if (e.dress === "harvest" && type === "leaf") counts = [26, 12];
+      var area = Math.max(.45, Math.min(1.2, (innerWidth * innerHeight) / (1400 * 900)));
+      inkParts = []; pageParts = [];
+      for (var i = 0; i < Math.round(counts[0] * (innerWidth < 820 ? .8 : 1)); i++) inkParts.push(make("ink"));
+      for (var j = 0; j < Math.round(counts[1] * area); j++) pageParts.push(make("page"));
+      if (still) draw(performance.now() / 1000, 0);
+    }
+    addEventListener("pointermove", function (e) {
+      var t = performance.now();
+      var dt = Math.max(8, t - ptr.t);
+      ptr.vx = (e.clientX - ptr.x) / dt * 1000; ptr.vy = (e.clientY - ptr.y) / dt * 1000;
+      if (ptr.t === 0 || t - ptr.t > 200) { ptr.vx = 0; ptr.vy = 0; }
+      ptr.x = e.clientX; ptr.y = e.clientY; ptr.t = t;
+    }, { passive: true });
+    function inkRect() { return $("ink").getBoundingClientRect(); }
+
+    function update(p, dt, t, rw, rx) {
+      var px = rx + p.x * rw;
+      var dx = px - ptr.x, dy = p.y - ptr.y;
+      var d2 = dx * dx + dy * dy;
+      if (d2 < 8100) { var f = (1 - d2 / 8100) * .045; p.ox += ptr.vx * f; }
+      p.ox *= .965;
+      if (type === "snow") { p.y += p.vy * dt; p.x += ((Math.sin(t * p.f + p.ph) * p.sw + p.ox + gustSigned * -40) * dt) / rw; }
+      else if (type === "rain") { p.y += p.vy * dt; p.x += ((p.vy * .18 + p.ox) * dt) / rw; }
+      else if (type === "leaf") { p.y += p.vy * dt; p.x += ((Math.sin(t * p.f + p.ph) * p.sw + p.ox + 14) * dt) / rw; p.rot += p.vr * dt; }
+      if (p.y > H + 20) { p.y = -20; p.x = Math.random(); }
+      if (p.x > 1.05) p.x -= 1.1; else if (p.x < -.05) p.x += 1.1;
+    }
+    function drawP(p, rw, rx, color, alphaK) {
+      var x = rx + p.x * rw;
+      ctx.globalAlpha = p.a * alphaK;
+      if (type === "snow") { ctx.beginPath(); ctx.arc(x, p.y, p.r, 0, 6.283); ctx.fillStyle = color; ctx.fill(); }
+      else if (type === "rain") { ctx.beginPath(); ctx.moveTo(x, p.y); ctx.lineTo(x - p.len * .18, p.y - p.len); ctx.strokeStyle = color; ctx.lineWidth = 1; ctx.stroke(); }
+      else if (type === "leaf") {
+        ctx.save(); ctx.translate(x, p.y); ctx.rotate(p.rot); ctx.beginPath();
+        ctx.moveTo(-p.r, 0); ctx.quadraticCurveTo(0, -p.r * .8, p.r, 0); ctx.quadraticCurveTo(0, p.r * .8, -p.r, 0);
+        ctx.fillStyle = color; ctx.fill(); ctx.restore();
+      }
+    }
+    function spawnBirds(t) {
+      var fromLeft = Math.random() < .5;
+      var n = 3 + Math.floor(Math.random() * 3);
+      birds = { x: fromLeft ? -60 : W + 60, y: rand(H * .08, H * .38), vx: (fromLeft ? 1 : -1) * rand(55, 85), list: [] };
+      for (var i = 0; i < n; i++) birds.list.push({ dx: -i * rand(14, 24) * (fromLeft ? 1 : -1), dy: (i % 2 ? 1 : -1) * i * rand(5, 9), ph: rand(0, 6), s: rand(5, 8) });
+    }
+    function drawBirds(t, dt, ir) {
+      if (!birds) { if (t > nextBirds) { if (nextBirds) spawnBirds(t); nextBirds = t + rand(35, 75); } return; }
+      birds.x += birds.vx * dt;
+      birds.list.forEach(function (b) {
+        var x = birds.x + b.dx, y = birds.y + b.dy + Math.sin(t * .8 + b.ph) * 3;
+        var flap = Math.sin(t * 7 + b.ph) * b.s * .6;
+        var over = x >= ir.left && x <= ir.right && y >= ir.top && y <= ir.bottom;
+        ctx.globalAlpha = over ? .85 : .7;
+        ctx.strokeStyle = over ? "#ece7dc" : "#1b1917";
+        ctx.lineWidth = 1.6; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(x - b.s, y - flap); ctx.quadraticCurveTo(x - b.s * .4, y - flap * .3, x, y);
+        ctx.quadraticCurveTo(x + b.s * .4, y - flap * .3, x + b.s, y - flap); ctx.stroke();
+      });
+      if (birds.x < -400 || birds.x > W + 400) birds = null;
+    }
+    function draw(t, dt) {
+      ctx.clearRect(0, 0, W, H);
+      var ir = inkRect();
+      if (type) {
+        ctx.save(); ctx.beginPath(); ctx.rect(ir.left, ir.top, ir.width, ir.height); ctx.clip();
+        for (var i = 0; i < inkParts.length; i++) { if (dt) update(inkParts[i], dt, t, ir.width, ir.left); drawP(inkParts[i], ir.width, ir.left, "#ece7dc", 1); }
+        ctx.restore();
+        ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.rect(ir.left, ir.top, ir.width, ir.height); ctx.clip("evenodd");
+        for (var j = 0; j < pageParts.length; j++) { if (dt) update(pageParts[j], dt, t, W, 0); drawP(pageParts[j], W, 0, "#1b1917", type === "rain" ? .45 : .32); }
+        ctx.restore();
+      }
+      if (dt) drawBirds(t, dt, ir);
+      ctx.globalAlpha = 1;
+    }
+    resize();
+    addEventListener("resize", function () { resize(); if (still) draw(performance.now() / 1000, 0); });
+    return { configure: configure, draw: draw };
+  })();
+
+  /* ---------------- fireflies (night only, catch six) ---------------- */
+  window.KuroniaFireflies = (function () {
+    var host = $("ink"), flies = [], caught = 0, night = false;
+    function build() {
+      flies.forEach(function (f) { f.el.remove(); });
+      flies = []; caught = 0;
+      if (!night || seals.firefly) return;
+      for (var i = 0; i < 6; i++) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "firefly";
+        b.setAttribute("aria-label", "Firefly " + (i + 1) + " of 6. Catch it.");
+        var f = { el: b, x: rand(.1, .9), y: rand(.2, .6), ph: rand(0, 6), sp: rand(.15, .3), done: false };
+        b.addEventListener("click", function (f) { return function () { catchFly(f); }; }(f));
+        host.appendChild(b); flies.push(f);
+      }
+      place(0);
+    }
+    function catchFly(f) {
+      if (f.done) return;
+      f.done = true; f.el.classList.add("caught"); f.el.disabled = true;
+      caught++;
+      if (window.KuroniaSound) window.KuroniaSound.chime(.25);
+      announce(caught < 6 ? "Firefly caught, " + caught + " of 6." : "All six fireflies caught.");
+      setTimeout(function () { f.el.remove(); }, 600);
+      if (caught >= 6) findSeal("firefly");
+    }
+    function place(t) {
+      var w = host.clientWidth, h = host.clientHeight;
+      flies.forEach(function (f) {
+        if (f.done) return;
+        var x = (f.x + Math.sin(t * f.sp + f.ph) * .08 + Math.sin(t * f.sp * 2.3 + f.ph * 2) * .03) * w;
+        var y = (f.y + Math.cos(t * f.sp * .8 + f.ph) * .06) * h;
+        f.el.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px)";
+        f.el.style.opacity = (.55 + .45 * Math.sin(t * 1.6 + f.ph * 3)).toFixed(2);
+      });
+    }
+    return { setNight: function (n) { if (n !== night || !flies.length) { night = n; build(); } }, place: place };
+  })();
+
+  /* ---------------- koi pond ---------------- */
+  var pond = (function () {
+    var box = $("pond"), top = $("pondTop");
+    var kois = Array.prototype.map.call(box.querySelectorAll(".koi"), function (el, i) {
+      return { el: el, x: rand(60, 300), y: rand(100, 500), h: rand(0, 6.28), sp: i ? 16 : 22, target: null, len: 110, ph: i * 2.3 };
+    });
+    function measure() { kois.forEach(function (k) { k.len = parseFloat(getComputedStyle(k.el).width) || 110; }); }
+    measure();
+    addEventListener("resize", measure);
+    var rect = { left: 0, top: 0, width: 0, height: 0 };
+    var red = null, nextRed = performance.now() / 1000 + rand(25, 45);
+    function layout() {
+      var r = $("pages").getBoundingClientRect();
+      var t = Math.max(0, r.top), b = Math.min(innerHeight, r.bottom);
+      rect = { left: r.left, top: t, width: r.width, height: Math.max(0, b - t) };
+      [box, top].forEach(function (el) {
+        el.style.left = r.left + "px"; el.style.width = r.width + "px";
+        el.style.top = t + "px"; el.style.bottom = "auto"; el.style.height = rect.height + "px";
+      });
+    }
+    function ripple(host, x, y) {
+      [0, 1].forEach(function (k) {
+        var d = document.createElement("span");
+        d.className = "ripple" + (k ? " r2" : "");
+        d.style.left = x + "px"; d.style.top = y + "px";
+        host.appendChild(d);
+        setTimeout(function () { d.remove(); }, 3400);
+      });
+    }
+    function newTarget(k) {
+      return { x: rand(40, Math.max(80, rect.width - 40)), y: rand(60, Math.max(120, rect.height - 60)) };
+    }
+    function step(dt, t) {
+      layout();
+      kois.forEach(function (k) {
+        if (!k.target || Math.hypot(k.target.x - k.x, k.target.y - k.y) < 30) {
+          var prev = k.target;
+          k.target = newTarget(k);
+          if (prev) {
+            var want = Math.atan2(k.target.y - k.y, k.target.x - k.x);
+            var diff = Math.abs(Math.atan2(Math.sin(want - k.h), Math.cos(want - k.h)));
+            if (diff > 1) ripple(box, k.x, k.y);
+          }
+        }
+        var want2 = Math.atan2(k.target.y - k.y, k.target.x - k.x);
+        var dh = Math.atan2(Math.sin(want2 - k.h), Math.cos(want2 - k.h));
+        k.h += Math.max(-.6 * dt, Math.min(.6 * dt, dh));
+        var wig = Math.sin(t * 3 + k.ph) * .06;
+        k.x += Math.cos(k.h) * k.sp * dt; k.y += Math.sin(k.h) * k.sp * dt;
+        k.x = Math.max(-40, Math.min(rect.width + 40, k.x)); k.y = Math.max(-20, Math.min(rect.height + 20, k.y));
+        k.el.style.transform = "translate(" + (k.x - k.len / 2).toFixed(1) + "px," + (k.y - k.len * .18).toFixed(1) + "px) rotate(" + (k.h + Math.PI + wig).toFixed(3) + "rad)";
+      });
+      stepRed(dt, t);
+    }
+    function stepRed(dt, t) {
+      if (!red) {
+        if (t > nextRed && rect.height > 200 && !document.hidden) spawnRed();
+        return;
+      }
+      red.x += red.vx * dt;
+      red.y = red.y0 + Math.sin(t * 1.3) * 18;
+      var ang = (red.vx > 0 ? Math.PI : 0) + Math.cos(t * 1.3) * .12;
+      red.el.style.transform = "translate(" + red.x.toFixed(1) + "px," + red.y.toFixed(1) + "px) rotate(" + ang.toFixed(3) + "rad)";
+      if (red.x < -160 || red.x > rect.width + 160) { red.el.remove(); red = null; nextRed = t + rand(50, 110); }
+    }
+    function spawnRed() {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "redkoi";
+      b.setAttribute("aria-label", "A red koi is swimming past. Catch it.");
+      b.innerHTML = '<svg viewBox="0 0 120 40" aria-hidden="true"><use href="#koi-shape" style="fill:var(--seal)"/><ellipse cx="40" cy="18" rx="9" ry="4" class="fp"/><circle cx="16" cy="18" r="1.6" class="fi"/></svg>';
+      var fromLeft = Math.random() < .5;
+      red = { el: b, x: fromLeft ? -120 : rect.width + 40, y0: rand(rect.height * .2, rect.height * .7), y: 0, vx: (fromLeft ? 1 : -1) * rand(60, 85) };
+      b.addEventListener("click", function () {
+        var r = b.getBoundingClientRect(), pr = top.getBoundingClientRect();
+        ripple(top, r.left - pr.left + r.width / 2, r.top - pr.top + r.height / 2);
+        findSeal("koi");
+        if (red) red.vx *= 6;
+      });
+      top.appendChild(b);
+      if (!seals.koi) announce("A red koi is swimming past.");
+    }
+    function placeStatic() {
+      layout();
+      kois.forEach(function (k, i) {
+        k.x = rect.width * (i ? .25 : .7); k.y = rect.height * (i ? .7 : .35);
+        k.el.style.transform = "translate(" + k.x + "px," + k.y + "px) rotate(" + (i ? 2.8 : .3) + "rad)";
+      });
+    }
+    return { step: step, placeStatic: placeStatic, layout: layout };
+  })();
+
+  /* ---------------- calendar seals ---------------- */
+  var today = new Date();
+  if (K.dressOf(today)) findSeal("festival");
+  if (K.isOwlHour(today)) findSeal("owl");
+
+  /* ---------------- main loop ---------------- */
+  applyEnvironment();
+  setInterval(applyEnvironment, 10 * 60 * 1000);
+  collectSwayers();
+
+  function startStill() {
+    staticSwayers();
+    pond.placeStatic();
+    window.KuroniaFx.draw(performance.now() / 1000, 0);
+    window.KuroniaFireflies.place(0);
+    $("tag").style.transform = "";
+    addEventListener("resize", pond.placeStatic);
+  }
+
+  var lastT = 0;
+  function frame(ms) {
+    if (still) return;
+    var t = ms / 1000;
+    var dt = lastT ? Math.min(.05, t - lastT) : .016;
+    lastT = t;
+    gust *= Math.pow(.25, dt);
+    gustSigned *= Math.pow(.2, dt);
+    stepTag(dt, t);
+    stepSwayers(t);
+    window.KuroniaFx.draw(t, dt);
+    window.KuroniaFireflies.place(t);
+    pond.step(dt, t);
+    requestAnimationFrame(frame);
+  }
+  if (still) startStill(); else requestAnimationFrame(frame);
+
+  motionQuery.addEventListener("change", function (e) {
+    still = e.matches;
+    if (still) { swayers.forEach(function (s) { s.el.style.transform = ""; }); startStill(); }
+    else { lastT = 0; collectSwayers(); requestAnimationFrame(frame); }
+  });
+})();
+</script>
+</body>
+</html>
