@@ -39,7 +39,8 @@ test("CSP allows exactly what the page needs", () => {
   assert.match(csp, /default-src 'none'/);
   assert.match(csp, /script-src 'unsafe-inline' https:\/\/cdn\.jsdelivr\.net;/);
   assert.match(csp, /font-src https:\/\/fonts\.gstatic\.com/);
-  assert.match(csp, /img-src data: https:\/\/cdn\.discordapp\.com;/);
+  assert.match(csp, /img-src 'self' data: https:\/\/cdn\.discordapp\.com;/);
+  assert.match(html, /<link rel="icon" type="image\/png" sizes="32x32" href="icons\/favicon-32\.png">/);
   for (const host of ["https://api.lanyard.rest", "wss://api.lanyard.rest", "https://kurfmdbdlvnruokmyvmj.supabase.co", "https://itunes.apple.com"]) {
     assert.ok(csp.includes(host), host);
   }
