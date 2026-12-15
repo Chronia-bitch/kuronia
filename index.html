@@ -743,7 +743,7 @@
     var week = "日月火水木金土";
     return {
       ja: "令和" + kan(t.getUTCFullYear() - 2018) + "年" + kan(t.getUTCMonth() + 1) + "月" + kan(t.getUTCDate()) + "日",
-      ja2: week[t.getUTCDay()] + "曜 " + kan(t.getUTCHours()) + "時" + kan(t.getUTCMinutes()) + "分",
+      ja2: week[t.getUTCDay()] + "曜 " + kan(t.getUTCHours()) + "時" + (t.getUTCMinutes() ? kan(t.getUTCMinutes()) + "分" : ""),
       en: String(t.getUTCHours()).padStart(2, "0") + ":" + String(t.getUTCMinutes()).padStart(2, "0") + " GMT+1"
     };
   }

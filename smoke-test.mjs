@@ -94,6 +94,8 @@ test("kanji numerals and Chronia's GMT+1 clock", () => {
   const t = K.chroniaTime(Date.UTC(2026, 11, 15, 23, 30));
   assert.equal(t.en, "00:30 GMT+1");
   assert.equal(t.ja, "令和八年十二月十六日");
+  assert.equal(t.ja2, "水曜 零時三十分");
+  assert.equal(K.chroniaTime(Date.UTC(2026, 11, 15, 20, 0)).ja2, "火曜 二十一時");
 });
 
 test("seasons and dressed dates", () => {
