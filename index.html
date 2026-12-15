@@ -171,6 +171,8 @@
   .kicker{color:var(--faint);margin-top:14px}
   .stroke{display:block;width:100%;height:13px;margin:22px 0 26px;color:var(--ink)}
   em{font-style:normal;background:linear-gradient(transparent 62%,rgba(27,25,23,.16) 62%)}
+  em.glow{text-shadow:0 0 4px rgba(27,25,23,.35),0 0 10px rgba(27,25,23,.18);animation:inkglow 4.5s ease-in-out infinite}
+  @keyframes inkglow{50%{text-shadow:0 0 6px rgba(27,25,23,.55),0 0 16px rgba(27,25,23,.3)}}
 
   .js .bleed{opacity:0;filter:blur(6px);transform:translateY(12px);transition:opacity 1.2s ease,filter 1.4s ease,transform 1.2s ease}
   .js .bleed.in{opacity:1;filter:none;transform:none}
@@ -328,7 +330,7 @@
   .sound[aria-pressed="true"]::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid var(--ink);animation:hum 2.4s ease-out infinite}
   @keyframes hum{from{opacity:.6;transform:scale(.9)}to{opacity:0;transform:scale(1.4)}}
   .when{display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:14px}
-  .when span:first-child{writing-mode:vertical-rl;font-size:11.5px;letter-spacing:.3em;line-height:1.7;color:var(--ink-soft);height:150px;text-align:center}
+  .when span:first-child{writing-mode:vertical-rl;font-size:11.5px;letter-spacing:.3em;line-height:1.7;color:var(--ink-soft);height:clamp(150px,24vh,196px);text-align:center}
   .when .gmt{font-size:8px;color:var(--faint);letter-spacing:.1em}
   .strip .orn{width:66px;height:auto;filter:url(#rough-s)}
 
@@ -424,7 +426,7 @@
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
-    .grain,.mist,.koma .lines,.sound::after{animation:none!important}
+    .grain,.mist,.koma .lines,.sound::after,em.glow{animation:none!important}
     .js .bleed{opacity:1;filter:none;transform:none;transition:none}
     .js .stroke,.js .spine .bar{clip-path:none;transition:none}
     .lid,.eye-slot.closed .lid{transition:none}
@@ -579,7 +581,7 @@
         <div class="label kicker bleed"><span lang="ja">クロニアです</span> — a small corner of the internet</div>
         <svg class="stroke" aria-hidden="true"><use href="#brushline"/></svg>
         <div class="bleed">
-          <p>I'm <em>Chronia</em>, just a girlie who likes games and music.</p>
+          <p>I'm <em class="glow">Chronia</em>, just a girlie who likes games and music.</p>
           <ul class="facts">
             <li>I like games, ricing and my friends.</li>
             <li>I really like Claude.</li>
