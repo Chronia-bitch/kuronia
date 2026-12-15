@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: https://cdn.discordapp.com; connect-src https://api.lanyard.rest wss://api.lanyard.rest https://kurfmdbdlvnruokmyvmj.supabase.co wss://kurfmdbdlvnruokmyvmj.supabase.co https://itunes.apple.com; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: https://cdn.discordapp.com; media-src 'self'; connect-src https://api.lanyard.rest wss://api.lanyard.rest https://kurfmdbdlvnruokmyvmj.supabase.co wss://kurfmdbdlvnruokmyvmj.supabase.co https://itunes.apple.com; base-uri 'none'; object-src 'none'; form-action 'none'">
 <title>クロニア — Chronia</title>
 <meta name="description" content="Chronia's small corner of the internet, printed in ink.">
 <meta name="theme-color" content="#1b1917">
@@ -35,6 +35,8 @@
   .skip:focus{top:12px}
   :focus-visible{outline:2px dashed var(--seal);outline-offset:4px}
   .defs{position:absolute;width:0;height:0}
+  ::selection{background:var(--ink);color:var(--paper)}
+  .ink ::selection,.koma .dark ::selection,.tanzaku li.inv ::selection,.seg button[aria-selected="true"] ::selection{background:var(--paper);color:var(--ink)}
   .label{font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase}
   .fi{fill:var(--ink)} .fp{fill:var(--paper)} .si{stroke:var(--ink)} .sp{stroke:var(--paper)}
 
@@ -57,7 +59,7 @@
     position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;
     display:flex;flex-direction:column;
   }
-  .splatter{position:absolute;inset:0;pointer-events:none}
+  .splatter{position:absolute;inset:0;pointer-events:none;z-index:2}
   .splatter i{position:absolute;background:var(--paper);border-radius:50%}
   .sky{position:absolute;left:14%;top:15%;width:66px;height:66px;filter:url(#rough-s);z-index:1}
   .sky.big{width:104px;height:104px;left:10%;top:13%}
@@ -102,6 +104,42 @@
   .eye-slot.blink .lid,.eye-slot.closed .lid{transform:none}
   .eye-slot.closed .lid{transition:transform .9s ease-in-out}
 
+  .player{
+    position:absolute;left:14px;right:14px;bottom:14px;z-index:6;
+    display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;
+    background:var(--paper);color:var(--ink);border:1.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink);
+    padding:9px 12px 8px 9px;
+  }
+  .player .pp{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);display:grid;place-items:center;cursor:pointer;grid-row:1/3}
+  .player .pp svg{width:16px;height:16px;fill:currentColor}
+  .player .pp .i-pause,.player.playing .pp .i-play{display:none}
+  .player.playing .pp .i-pause{display:block}
+  .player .track{font-family:var(--serif);font-size:13px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:baseline;gap:8px}
+  .player .track b{font-family:var(--brush);font-weight:400;font-size:15px;flex:none}
+  .player .track small{font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--faint);overflow:hidden;text-overflow:ellipsis}
+  .player .bar{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:9.5px;color:var(--ink-soft);grid-column:2/4}
+  .player .vol{display:flex;align-items:center;gap:4px;grid-row:1;grid-column:3}
+  .player .mute{width:22px;height:22px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
+  .player .mute svg{width:16px;height:16px;fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .player .mute .wave{transition:opacity .2s}
+  .player .mute[aria-pressed="true"] .wave{opacity:0}
+  .player input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;height:16px;cursor:pointer;min-width:0;--fill:0%}
+  .player #seek{flex:1}
+  .player #vol{width:58px}
+  .player input[type=range]::-webkit-slider-runnable-track{height:2px;background:linear-gradient(var(--ink),var(--ink)) 0 0/var(--fill) 100% no-repeat,rgba(27,25,23,.22)}
+  .player input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:10px;border-radius:50%;background:var(--ink);margin-top:-4px;border:0}
+  .player input[type=range]::-moz-range-track{height:2px;background:rgba(27,25,23,.22)}
+  .player input[type=range]::-moz-range-progress{height:2px;background:var(--ink)}
+  .player input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:50%;background:var(--ink);border:0}
+  .player input[type=range]:focus-visible{outline:2px dashed var(--seal);outline-offset:2px}
+  .player .eq{display:inline-flex;gap:2px;align-items:flex-end;height:10px;flex:none}
+  .player .eq i{width:2px;height:3px;background:var(--ink)}
+  .player.playing .eq i{animation:eq .9s ease-in-out infinite}
+  .player.playing .eq i:nth-child(2){animation-delay:-.3s}
+  .player.playing .eq i:nth-child(3){animation-delay:-.6s}
+  @keyframes eq{50%{height:10px}}
+  .player.broken{opacity:.6}
+
   .firefly{position:absolute;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;border:0;background:none;padding:0;cursor:pointer;z-index:4;border-radius:50%}
   .firefly::before{content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:var(--paper);transition:transform .5s,opacity .5s}
   .firefly::after{content:"";position:absolute;inset:8px;border-radius:50%;border:1px solid var(--paper);opacity:.3}
@@ -109,7 +147,7 @@
   .firefly.caught::after{opacity:0}
 
   /* ---------- pages ---------- */
-  .pages{position:relative;z-index:1;padding:0 var(--gutter);min-width:0}
+  .pages{position:relative;z-index:1;padding:0 var(--gutter);min-width:0;overflow-x:clip}
   .chapter{
     display:grid;grid-template-columns:minmax(0,1fr) 76px;gap:clamp(22px,3vw,44px);
     padding:10vh 0 8vh;border-bottom:1px solid rgba(27,25,23,.18);
@@ -300,6 +338,41 @@
   .toast b{display:block;font-weight:800;font-size:15px;line-height:1.3}
   .toast span{font-family:var(--mono);font-size:10.5px;color:var(--ink-soft);letter-spacing:.08em}
 
+  /* keeper (review) panel */
+  .keeper{position:fixed;inset:0;z-index:70;background:rgba(27,25,23,.6);display:grid;place-items:center;padding:16px}
+  .keeper[hidden]{display:none}
+  .keeper-sheet{
+    width:min(760px,100%);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;
+    background:var(--paper);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:24px clamp(16px,3vw,30px) 26px;
+  }
+  .keeper-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:1px solid rgba(27,25,23,.25);padding-bottom:14px}
+  .keeper-head .label{color:var(--faint)}
+  .keeper-head h2{font-family:var(--brush);font-weight:400;font-size:34px;line-height:1.2}
+  .keeper-x{width:38px;height:38px;border:1.5px solid var(--ink);background:none;font-size:22px;line-height:1;cursor:pointer;flex:none}
+  .keeper-x:hover{background:var(--ink);color:var(--paper)}
+  .keeper-auth{margin:16px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .keeper-auth p{font-size:14.5px;color:var(--ink-soft);max-width:48ch}
+  .kbtn{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;padding:8px 12px;border:1.5px solid var(--ink);background:none;cursor:pointer;white-space:nowrap}
+  .kbtn.solid{background:var(--ink);color:var(--paper)}
+  .kbtn:hover{background:var(--ink);color:var(--paper)}
+  .kbtn.danger{border-style:dashed;color:var(--seal);border-color:var(--seal)}
+  .kbtn.danger:hover,.kbtn.danger[data-armed]{background:var(--seal);color:var(--paper);border-style:solid}
+  .kbtn:disabled{opacity:.4;cursor:default}
+  .keeper .seg{margin:6px 0 6px;flex-wrap:wrap}
+  .keeper .seg button small{font-family:var(--mono)}
+  .keeper-list{list-style:none;margin-top:10px}
+  .keeper-list li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:start;padding:14px 0;border-bottom:1px dashed rgba(27,25,23,.4)}
+  .keeper-list .kind{width:44px;height:44px;display:grid;place-items:center;border:1.5px solid var(--ink);font-family:var(--brush);font-size:20px}
+  .keeper-list li.approved .kind{background:var(--ink);color:var(--paper)}
+  .keeper-list .who{font-weight:800;font-size:15px;overflow-wrap:anywhere}
+  .keeper-list .when{font-family:var(--mono);font-size:10px;color:var(--faint);letter-spacing:.06em;margin-left:8px;font-weight:400}
+  .keeper-list .text{font-size:14.5px;color:var(--ink-soft);overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.7;margin-top:2px}
+  .keeper-list .state{display:inline-block;font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;border:1px solid currentColor;padding:0 5px;margin-left:8px;vertical-align:2px}
+  .keeper-list li.pending .state{color:var(--seal)}
+  .keeper-list .acts{display:flex;flex-direction:column;gap:6px}
+  .keeper-list .empty{display:block;color:var(--faint);font-family:var(--mono);font-size:12px;border:0}
+  .colophon .keeper-link{color:var(--faint)}
+
   @media (max-width:1100px){
     .book{grid-template-columns:minmax(260px,34%) minmax(0,1fr) 118px}
     .koma{grid-template-columns:1fr}
@@ -335,6 +408,12 @@
     .fuda a{width:54px;height:196px}
     .fuda .jp{font-size:19px}
     .shuin{gap:10px}
+    .player{position:fixed;left:10px;right:10px;bottom:10px;z-index:30}
+    .pages{padding-bottom:84px}
+    .toast{bottom:96px}
+    .keeper-list li{grid-template-columns:36px minmax(0,1fr)}
+    .keeper-list .kind{width:36px;height:36px;font-size:17px}
+    .keeper-list .acts{grid-column:2;flex-direction:row}
     .koi{width:70px;opacity:.3}
     .koi.small{width:52px;opacity:.2}
     .shuin li.got{font-size:28px}
@@ -345,7 +424,7 @@
     .js .bleed{opacity:1;filter:none;transform:none;transition:none}
     .js .stroke,.js .spine .bar{clip-path:none;transition:none}
     .lid,.eye-slot.closed .lid{transition:none}
-    .shuin li.stamp,.tanzaku li.new{animation:none}
+    .shuin li.stamp,.tanzaku li.new,.player.playing .eq i{animation:none}
     .toast{transition:opacity .2s}
   }
 </style>
@@ -354,34 +433,34 @@
 <a class="skip" href="#ch-about">Skip to the page</a>
 
 <svg class="defs" aria-hidden="true" focusable="false">
-  <filter id="rough" x="-10%" y="-10%" width="120%" height="120%">
+  <filter color-interpolation-filters="sRGB" id="rough" x="-10%" y="-10%" width="120%" height="120%">
     <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="4" result="n"/>
     <feDisplacementMap in="SourceGraphic" in2="n" scale="7"/>
   </filter>
-  <filter id="rough-s" x="-10%" y="-20%" width="120%" height="140%">
+  <filter color-interpolation-filters="sRGB" id="rough-s" x="-10%" y="-20%" width="120%" height="140%">
     <feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="9" result="n"/>
     <feDisplacementMap in="SourceGraphic" in2="n" scale="3"/>
   </filter>
-  <filter id="dry" x="-5%" y="-60%" width="110%" height="220%">
+  <filter color-interpolation-filters="sRGB" id="dry" x="-5%" y="-60%" width="110%" height="220%">
     <feTurbulence type="fractalNoise" baseFrequency=".012 .8" numOctaves="2" seed="7" result="streak"/>
     <feColorMatrix in="streak" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -11 6.6" result="mask"/>
     <feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="2" result="n"/>
     <feDisplacementMap in="SourceGraphic" in2="n" scale="6" result="d"/>
     <feComposite in="d" in2="mask" operator="in"/>
   </filter>
-  <filter id="dry-v" x="-60%" y="-5%" width="220%" height="110%">
+  <filter color-interpolation-filters="sRGB" id="dry-v" x="-60%" y="-5%" width="220%" height="110%">
     <feTurbulence type="fractalNoise" baseFrequency=".8 .012" numOctaves="2" seed="3" result="streak"/>
     <feColorMatrix in="streak" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -11 6.8" result="mask"/>
     <feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="6" result="n"/>
     <feDisplacementMap in="SourceGraphic" in2="n" scale="5" result="d"/>
     <feComposite in="d" in2="mask" operator="in"/>
   </filter>
-  <filter id="stamp" x="-15%" y="-15%" width="130%" height="130%">
+  <filter color-interpolation-filters="sRGB" id="stamp" x="-15%" y="-15%" width="130%" height="130%">
     <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="5" result="spk"/>
     <feColorMatrix in="spk" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -7 4.8" result="mask"/>
     <feComposite in="SourceGraphic" in2="mask" operator="in"/>
   </filter>
-  <filter id="mistblur" x="-30%" y="-100%" width="160%" height="300%"><feGaussianBlur stdDeviation="7"/></filter>
+  <filter color-interpolation-filters="sRGB" id="mistblur" x="-30%" y="-100%" width="160%" height="300%"><feGaussianBlur stdDeviation="7"/></filter>
   <symbol id="brushline" viewBox="0 0 600 14" preserveAspectRatio="none">
     <path d="M2,8 C80,2 190,11 300,6 C410,2 520,10 598,5 L598,9 C500,13 400,7 300,11 C180,14 90,8 2,11 Z" fill="currentColor" filter="url(#dry)"/>
   </symbol>
@@ -458,6 +537,21 @@
           </g>
         </g>
       </svg>
+    </div>
+
+    <div class="player" id="player" role="group" aria-label="Music player">
+      <audio id="audio" src="audio/echt-of-sorrow.mp3" preload="metadata" loop></audio>
+      <button class="pp" id="pp" type="button" aria-label="Play Echt of Sorrow">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+      </button>
+      <div class="track"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><b lang="ja">哀しみのエヒト</b><small>Echt of Sorrow · Kenichiro Suehiro</small></div>
+      <div class="vol">
+        <button class="mute" id="mute" type="button" aria-label="Mute" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+        </button>
+        <input type="range" id="vol" min="0" max="100" value="70" aria-label="Volume">
+      </div>
+      <div class="bar"><span id="tCur">0:00</span><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Position in the song" aria-valuetext="0:00"><span id="tDur">–:––</span></div>
     </div>
   </aside>
 
@@ -630,7 +724,8 @@
     <footer class="colophon" id="colophon">
       <span lang="ja">奥付</span> · colophon<br>
       © 2026 <span lang="ja">クロニア</span> — printed in ink, paper and a little javascript.<br>
-      notes and songs are shared with <a href="https://chronia-bitch.github.io/chronia-profile/">the pixel kingdom</a>.
+      notes and songs are shared with <a href="https://chronia-bitch.github.io/chronia-profile/">the pixel kingdom</a>.<br>
+      <a class="keeper-link" href="#keeper">keeper · <span lang="ja">番人</span></a>
     </footer>
   </main>
 
@@ -651,6 +746,31 @@
     </svg>
   </aside>
 
+</div>
+
+<div class="keeper" id="keeper" role="dialog" aria-modal="true" aria-labelledby="keeperTitle" hidden>
+  <div class="keeper-sheet">
+    <div class="keeper-head">
+      <div><span class="label">keeper · <span lang="ja">番人</span></span><h2 id="keeperTitle"><span lang="ja">検め</span> · review</h2></div>
+      <button type="button" class="keeper-x" id="keeperClose" aria-label="Close the review panel">×</button>
+    </div>
+    <div class="keeper-auth">
+      <p id="keeperWho">Checking who you are…</p>
+      <div>
+        <button type="button" class="kbtn solid" id="keeperSignIn" hidden>email me a sign-in link</button>
+        <button type="button" class="kbtn" id="keeperSignOut" hidden>sign out</button>
+      </div>
+    </div>
+    <div id="keeperBody" hidden>
+      <div class="seg" role="tablist" aria-label="Filter submissions">
+        <button type="button" role="tab" data-filter="pending" aria-selected="true"><span lang="ja">待</span><small>waiting</small> <small id="cntPending"></small></button>
+        <button type="button" role="tab" data-filter="approved" aria-selected="false" tabindex="-1"><span lang="ja">済</span><small>approved</small> <small id="cntApproved"></small></button>
+        <button type="button" role="tab" data-filter="all" aria-selected="false" tabindex="-1"><span lang="ja">全</span><small>all</small></button>
+      </div>
+      <ul class="keeper-list" id="keeperList"></ul>
+    </div>
+    <p class="form-status" id="keeperStatus" role="status"></p>
+  </div>
 </div>
 
 <canvas class="fx" id="fx" aria-hidden="true"></canvas>
@@ -961,12 +1081,16 @@
   /* ---------------- ink splatter ---------------- */
   (function () {
     var sp = $("splatter");
-    for (var i = 0; i < 160; i++) {
+    /* Stars sit above the drawing and run the full height, thinning toward the
+       bottom, so the hair and the sky read as one surface with no seam. Over the
+       paper-coloured skin they are invisible. */
+    for (var i = 0; i < 190; i++) {
       var s = document.createElement("i");
       var big = Math.random() < .06;
       var w = big ? 2.5 + Math.random() * 2 : Math.random() * 1.4 + .4;
       var x = Math.pow(Math.random(), 1.6) * 100;
-      s.style.cssText = "left:" + (100 - x) + "%;top:" + (Math.random() * 60) + "%;width:" + w + "px;height:" + (w * (big ? .7 + Math.random() * .6 : 1)) + "px;opacity:" + (Math.random() * .7 + .25);
+      var y = Math.pow(Math.random(), 1.5) * 100;
+      s.style.cssText = "left:" + (100 - x) + "%;top:" + y + "%;width:" + w + "px;height:" + (w * (big ? .7 + Math.random() * .6 : 1)) + "px;opacity:" + ((Math.random() * .7 + .25) * (1 - y / 160)).toFixed(2);
       sp.appendChild(s);
     }
   })();
@@ -1297,6 +1421,72 @@
     return { chime: chime };
   })();
 
+  /* ---------------- music player (never autoplays) ---------------- */
+  (function () {
+    var audio = $("audio"), box = $("player"), pp = $("pp"), seek = $("seek"), vol = $("vol"), mute = $("mute");
+    var seeking = false;
+    function fmt(s) {
+      if (!isFinite(s)) return "–:––";
+      s = Math.max(0, Math.floor(s));
+      return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+    }
+    function setFill(input, pct) { input.style.setProperty("--fill", pct + "%"); }
+    function sync() {
+      var d = audio.duration, c = audio.currentTime;
+      $("tCur").textContent = fmt(c);
+      $("tDur").textContent = fmt(d);
+      if (!seeking && isFinite(d) && d > 0) {
+        seek.value = Math.round(c / d * 1000);
+        setFill(seek, c / d * 100);
+      }
+      seek.setAttribute("aria-valuetext", fmt(c) + " of " + fmt(d));
+    }
+    function setPlaying(on) {
+      box.classList.toggle("playing", on);
+      pp.setAttribute("aria-label", (on ? "Pause" : "Play") + " Echt of Sorrow");
+    }
+    pp.addEventListener("click", function () {
+      if (audio.paused) {
+        var p = audio.play();
+        if (p && p.catch) p.catch(function () { box.classList.add("broken"); announce("The song couldn't be played."); });
+      } else audio.pause();
+    });
+    audio.addEventListener("play", function () { setPlaying(true); });
+    audio.addEventListener("pause", function () { setPlaying(false); });
+    audio.addEventListener("timeupdate", sync);
+    audio.addEventListener("loadedmetadata", sync);
+    audio.addEventListener("error", function () { box.classList.add("broken"); $("tDur").textContent = "n/a"; });
+    seek.addEventListener("input", function () {
+      seeking = true;
+      var d = audio.duration;
+      setFill(seek, seek.value / 10);
+      if (isFinite(d)) $("tCur").textContent = fmt(seek.value / 1000 * d);
+    });
+    seek.addEventListener("change", function () {
+      var d = audio.duration;
+      if (isFinite(d)) audio.currentTime = seek.value / 1000 * d;
+      seeking = false;
+      sync();
+    });
+    var saved = 70;
+    try { var v = Number(localStorage.getItem("kuronia.volume")); if (v >= 0 && v <= 100 && localStorage.getItem("kuronia.volume") !== null) saved = v; } catch (e) {}
+    function applyVol(v) {
+      vol.value = v; setFill(vol, v);
+      audio.volume = v / 100;
+      try { localStorage.setItem("kuronia.volume", String(v)); } catch (e) {}
+    }
+    applyVol(saved);
+    vol.addEventListener("input", function () {
+      applyVol(Number(vol.value));
+      if (audio.muted && vol.value > 0) { audio.muted = false; mute.setAttribute("aria-pressed", "false"); mute.setAttribute("aria-label", "Mute"); }
+    });
+    mute.addEventListener("click", function () {
+      audio.muted = !audio.muted;
+      mute.setAttribute("aria-pressed", String(audio.muted));
+      mute.setAttribute("aria-label", audio.muted ? "Unmute" : "Mute");
+    });
+  })();
+
   /* ---------------- scroll gust (drives sway everywhere) ---------------- */
   var gust = 0, gustSigned = 0, lastScrollY = scrollY, lastScrollT = performance.now();
   addEventListener("scroll", function () {
@@ -1483,8 +1673,10 @@
     var client = null;
     try {
       if (window.supabase && typeof window.supabase.createClient === "function") {
+        /* Same project and same origin (chronia-bitch.github.io) as the pixel site,
+           so a keeper sign-in on either page is shared by both. */
         client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
-          auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
+          auth: { flowType: "pkce", persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
         });
       }
     } catch (e) { client = null; }
@@ -1544,8 +1736,8 @@
     });
 
     function load() {
-      if (!client) { closeBook(); return; }
-      client.from(TABLE).select(COLUMNS).eq("status", "approved").order("created_at", { ascending: false }).limit(100)
+      if (!client) { closeBook(); return Promise.resolve(); }
+      return client.from(TABLE).select(COLUMNS).eq("status", "approved").order("created_at", { ascending: false }).limit(100)
         .then(function (res) {
           if (res.error) throw res.error;
           var rows = (res.data || []).map(K.normalizeRow).filter(function (r) { return r && r.status === "approved"; })
@@ -1700,6 +1892,207 @@
       inp.addEventListener("blur", function () { setTimeout(function () { if (inputs.indexOf(document.activeElement) < 0) hideSuggest(); }, 120); });
     });
 
+    /* ---------- keeper: review, approve and delete submissions (#keeper) ---------- */
+    var KEEPER_EMAIL = "mirokubac69@gmail.com";
+    var auth = client && client.auth;
+    var dlg = $("keeper"), klist = $("keeperList");
+    var kstate = { filter: "pending", rows: [], token: 0, lastFocus: null, isKeeper: false };
+
+    function kStatus(text, error) { setStatus("keeperStatus", text, error); }
+
+    function openKeeper() {
+      if (!dlg.hidden) return;
+      kstate.lastFocus = document.activeElement;
+      dlg.hidden = false;
+      document.body.style.overflow = "hidden";
+      $("keeperClose").focus();
+      refreshKeeper();
+    }
+    function closeKeeper() {
+      if (dlg.hidden) return;
+      dlg.hidden = true;
+      document.body.style.overflow = "";
+      kStatus("");
+      if (location.hash === "#keeper") history.replaceState(null, "", location.pathname + location.search);
+      if (kstate.lastFocus && kstate.lastFocus.focus && kstate.lastFocus !== document.body) kstate.lastFocus.focus();
+    }
+    $("keeperClose").addEventListener("click", closeKeeper);
+    dlg.addEventListener("mousedown", function (e) { if (e.target === dlg) closeKeeper(); });
+    dlg.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { e.preventDefault(); closeKeeper(); return; }
+      if (e.key !== "Tab") return;
+      var f = Array.prototype.filter.call(dlg.querySelectorAll("button:not([disabled]), [href], input, [tabindex]:not([tabindex='-1'])"), function (n) { return n.offsetParent !== null; });
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+    addEventListener("hashchange", function () { if (location.hash === "#keeper") openKeeper(); });
+
+    function dateText(ms) {
+      if (!ms) return "";
+      var d = new Date(ms);
+      return d.toLocaleDateString(undefined, { day: "numeric", month: "short" }) + " " + d.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
+    }
+
+    function renderKeeper() {
+      var rows = kstate.rows;
+      var pending = rows.filter(function (r) { return r.status === "pending"; });
+      $("cntPending").textContent = "(" + pending.length + ")";
+      $("cntApproved").textContent = "(" + (rows.length - pending.length) + ")";
+      var shown = kstate.filter === "all" ? rows : rows.filter(function (r) { return r.status === kstate.filter; });
+      klist.innerHTML = "";
+      if (!shown.length) {
+        var e = document.createElement("li"); e.className = "empty";
+        e.textContent = kstate.filter === "pending" ? "Nothing waiting. Every note has been read." : "Nothing here yet.";
+        klist.appendChild(e);
+        return;
+      }
+      shown.forEach(function (r) {
+        var li = document.createElement("li");
+        li.className = r.status;
+        var kind = document.createElement("span"); kind.className = "kind"; kind.lang = "ja";
+        kind.textContent = r.kind === "note" ? "言" : "歌";
+        kind.title = r.kind;
+        var body = document.createElement("div");
+        var who = document.createElement("div"); who.className = "who";
+        who.textContent = r.kind === "note" ? r.username : r.artist;
+        var when = document.createElement("span"); when.className = "when"; when.textContent = dateText(r.createdAt);
+        var st = document.createElement("span"); st.className = "state"; st.textContent = r.status === "pending" ? "waiting" : "approved";
+        who.appendChild(when); who.appendChild(st);
+        var text = document.createElement("div"); text.className = "text";
+        text.textContent = r.kind === "note" ? r.comment : r.title + (r.album ? "  ·  " + r.album : "");
+        body.appendChild(who); body.appendChild(text);
+        var acts = document.createElement("div"); acts.className = "acts";
+        if (r.status === "pending") {
+          var ok = document.createElement("button");
+          ok.type = "button"; ok.className = "kbtn solid";
+          ok.textContent = "approve · 承認";
+          ok.setAttribute("aria-label", "Approve " + (r.kind === "note" ? "note from " + r.username : r.artist + " — " + r.title));
+          ok.addEventListener("click", function () { approveRow(r, ok); });
+          acts.appendChild(ok);
+        }
+        var del = document.createElement("button");
+        del.type = "button"; del.className = "kbtn danger";
+        del.textContent = "delete · 削除";
+        del.setAttribute("aria-label", "Delete " + (r.kind === "note" ? "note from " + r.username : r.artist + " — " + r.title));
+        var armTimer = 0;
+        del.addEventListener("click", function () {
+          if (!del.hasAttribute("data-armed")) {
+            del.setAttribute("data-armed", "");
+            del.textContent = "sure? · 本当";
+            armTimer = setTimeout(function () { del.removeAttribute("data-armed"); del.textContent = "delete · 削除"; }, 3500);
+            return;
+          }
+          clearTimeout(armTimer);
+          deleteRow(r, del);
+        });
+        acts.appendChild(del);
+        li.appendChild(kind); li.appendChild(body); li.appendChild(acts);
+        klist.appendChild(li);
+      });
+    }
+
+    document.querySelectorAll("#keeper [data-filter]").forEach(function (b, i, all) {
+      b.addEventListener("click", function () {
+        kstate.filter = b.dataset.filter;
+        all.forEach(function (x) { var on = x === b; x.setAttribute("aria-selected", String(on)); x.tabIndex = on ? 0 : -1; });
+        renderKeeper();
+      });
+    });
+
+    function loadAll() {
+      return client.from(TABLE).select(COLUMNS).order("created_at", { ascending: false }).limit(300).then(function (res) {
+        if (res.error) throw res.error;
+        kstate.rows = (res.data || []).map(K.normalizeRow).filter(Boolean).sort(function (a, b) { return b.createdAt - a.createdAt; });
+        renderKeeper();
+      });
+    }
+
+    function refreshKeeper() {
+      var token = ++kstate.token;
+      if (!auth) {
+        $("keeperWho").textContent = "The guestbook can't be reached, so reviewing is unavailable right now.";
+        $("keeperSignIn").hidden = true; $("keeperSignOut").hidden = true; $("keeperBody").hidden = true;
+        return;
+      }
+      auth.getSession().then(function (res) {
+        if (token !== kstate.token) return;
+        var user = res && res.data && res.data.session && res.data.session.user;
+        kstate.isKeeper = !!(user && String(user.email || "").toLowerCase() === KEEPER_EMAIL);
+        $("keeperSignIn").hidden = !!user;
+        $("keeperSignOut").hidden = !user;
+        $("keeperBody").hidden = !kstate.isKeeper;
+        if (!user) {
+          $("keeperWho").textContent = "Sign in to read and approve notes and songs. The link goes to the keeper's inbox.";
+          return;
+        }
+        if (!kstate.isKeeper) {
+          $("keeperWho").textContent = "Signed in as " + user.email + ", which isn't the keeper account.";
+          return;
+        }
+        $("keeperWho").textContent = "Signed in as " + user.email + ".";
+        kStatus("reading the book…");
+        return loadAll().then(function () { kStatus(""); });
+      }).catch(function () { kStatus("Couldn't load the submissions. Try again in a moment.", true); });
+    }
+
+    function approveRow(r, btn) {
+      btn.disabled = true;
+      client.from(TABLE).update({ status: "approved" }).eq("id", r.id).eq("status", "pending").select("id").maybeSingle()
+        .then(function (res) {
+          if (res.error) throw res.error;
+          if (!res.data) throw new Error("not changed");
+          kStatus("Approved. It now hangs on both pages.");
+          return Promise.all([loadAll(), load()]);
+        })
+        .catch(function () { btn.disabled = false; kStatus("That couldn't be approved. Are you still signed in?", true); });
+    }
+
+    function deleteRow(r, btn) {
+      btn.disabled = true;
+      client.from(TABLE).delete().eq("id", r.id).select("id").maybeSingle()
+        .then(function (res) {
+          if (res.error) throw res.error;
+          if (!res.data) throw new Error("not deleted");
+          kStatus("Deleted.");
+          return Promise.all([loadAll(), load()]);
+        })
+        .catch(function () { btn.disabled = false; kStatus("That couldn't be deleted. Are you still signed in?", true); });
+    }
+
+    $("keeperSignIn").addEventListener("click", function () {
+      var btn = this;
+      btn.disabled = true;
+      kStatus("sending the sign-in link…");
+      var redirect = location.protocol === "file:" ? location.href.split("#")[0] + "#keeper" : location.origin + location.pathname + "#keeper";
+      auth.signInWithOtp({ email: KEEPER_EMAIL, options: { shouldCreateUser: false, emailRedirectTo: redirect } })
+        .then(function (res) {
+          if (res.error) throw res.error;
+          kStatus("Check the keeper inbox and open the link in this browser.");
+        })
+        .catch(function (err) { kStatus("The link couldn't be sent" + (err && err.message ? ": " + err.message : "."), true); })
+        .then(function () { setTimeout(function () { btn.disabled = false; }, 20000); });
+    });
+    $("keeperSignOut").addEventListener("click", function () {
+      auth.signOut().then(refreshKeeper, refreshKeeper);
+    });
+
+    if (auth) {
+      auth.onAuthStateChange(function (event) {
+        if (event === "SIGNED_IN" && location.hash === "#keeper") { openKeeper(); if (!dlg.hidden) refreshKeeper(); }
+      });
+      /* Once supabase-js has read the sign-in code from the address, tidy it away. */
+      auth.getSession().then(function () {
+        try {
+          var u = new URL(location.href), dirty = false;
+          ["code", "error", "error_code", "error_description"].forEach(function (k) { if (u.searchParams.has(k)) { u.searchParams.delete(k); dirty = true; } });
+          if (dirty) history.replaceState(null, "", u.pathname + u.search + u.hash);
+        } catch (e) {}
+      });
+    }
+    if (location.hash === "#keeper") openKeeper();
+
     var lastWidthWide = innerWidth >= 820;
     addEventListener("resize", function () {
       var wide = innerWidth >= 820;
@@ -1721,16 +2114,16 @@
     }
     function make(region) {
       var p = { x: Math.random(), y: rand(-20, H), ph: rand(0, 6.28), ox: 0, rot: rand(0, 6.28) };
-      if (type === "snow") { p.r = rand(.8, 2.6); p.vy = rand(18, 46) * (p.r / 2 + .4); p.sw = rand(6, 20); p.f = rand(.4, 1.1); p.a = rand(.45, .95); }
+      if (type === "snow") { p.r = rand(.6, 1.9); p.vy = rand(16, 40) * (p.r / 2 + .5); p.sw = rand(6, 18); p.f = rand(.4, 1.1); p.a = rand(.22, .6); }
       else if (type === "rain") { p.len = rand(9, 17); p.vy = rand(360, 560); p.a = rand(.25, .55); }
       else if (type === "leaf") { p.r = rand(3.5, 6); p.vy = rand(22, 46); p.sw = rand(18, 40); p.f = rand(.3, .7); p.vr = rand(-1.6, 1.6); p.a = rand(.6, .95); }
       p.region = region;
       return p;
     }
     function configure(e) {
-      var counts = { winter: [70, 22], spring: [56, 20], summer: [0, 0], autumn: [16, 7] }[e.season];
+      var counts = { winter: [42, 12], spring: [46, 14], summer: [0, 0], autumn: [14, 6] }[e.season];
       type = { winter: "snow", spring: "rain", summer: null, autumn: "leaf" }[e.season];
-      if (e.dress === "winter" && type === "snow") counts = [115, 34];
+      if (e.dress === "winter" && type === "snow") counts = [62, 18];
       if (e.dress === "harvest" && type === "leaf") counts = [26, 12];
       var area = Math.max(.45, Math.min(1.2, (innerWidth * innerHeight) / (1400 * 900)));
       inkParts = []; pageParts = [];
@@ -1799,7 +2192,7 @@
         for (var i = 0; i < inkParts.length; i++) { if (dt) update(inkParts[i], dt, t, ir.width, ir.left); drawP(inkParts[i], ir.width, ir.left, "#ece7dc", 1); }
         ctx.restore();
         ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.rect(ir.left, ir.top, ir.width, ir.height); ctx.clip("evenodd");
-        for (var j = 0; j < pageParts.length; j++) { if (dt) update(pageParts[j], dt, t, W, 0); drawP(pageParts[j], W, 0, "#1b1917", type === "rain" ? .45 : .32); }
+        for (var j = 0; j < pageParts.length; j++) { if (dt) update(pageParts[j], dt, t, W, 0); drawP(pageParts[j], W, 0, "#1b1917", type === "rain" ? .4 : .26); }
         ctx.restore();
       }
       if (dt) drawBirds(t, dt, ir);

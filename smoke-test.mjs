@@ -66,6 +66,19 @@ test("accessibility basics are in place", () => {
   assert.match(html, /ARTWORK SLOT/);
 });
 
+test("keeper panel, music player and ink selection are wired", () => {
+  assert.match(html, /id="keeper" role="dialog" aria-modal="true"/);
+  assert.match(html, /href="#keeper"/);
+  assert.match(html, /KEEPER_EMAIL = "mirokubac69@gmail\.com"/);
+  assert.match(html, /shouldCreateUser: false/);
+  assert.match(html, /update\(\{ status: "approved" \}\)\.eq\("id", r\.id\)\.eq\("status", "pending"\)/);
+  assert.match(html, /<audio id="audio" src="audio\/echt-of-sorrow\.mp3" preload="metadata" loop><\/audio>/);
+  assert.doesNotMatch(html, /<audio[^>]*autoplay/);
+  assert.match(html, /media-src 'self'/);
+  assert.match(html, /::selection\{background:var\(--ink\);color:var\(--paper\)\}/);
+  assert.equal((html.match(/<filter /g) || []).length, (html.match(/color-interpolation-filters="sRGB"/g) || []).length);
+});
+
 test("guestbook insert never sends status, id or created_at", () => {
   const K = core();
   const note = K.makeInsert("note", { username: " mochi ", comment: "hello" });
