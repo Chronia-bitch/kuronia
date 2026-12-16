@@ -1505,6 +1505,21 @@
       applyVol(Number(vol.value));
       if (audio.muted && vol.value > 0) { audio.muted = false; mute.setAttribute("aria-pressed", "false"); mute.setAttribute("aria-label", "Mute"); }
     });
+    /* Start the song right away. Browsers block sound until the visitor interacts,
+       so if that first try is refused, start on their first click, tap or key press. */
+    function autoStart() {
+      var p = audio.play();
+      if (p && p.catch) p.catch(function () {
+        function first(e) {
+          if (e && e.target && e.target.closest && e.target.closest("#pp")) { off(); return; }
+          off();
+          if (audio.paused) audio.play().catch(function () {});
+        }
+        function off() { ["pointerdown", "keydown", "touchstart"].forEach(function (t) { removeEventListener(t, first, true); }); }
+        ["pointerdown", "keydown", "touchstart"].forEach(function (t) { addEventListener(t, first, true); });
+      });
+    }
+    autoStart();
     mute.addEventListener("click", function () {
       audio.muted = !audio.muted;
       mute.setAttribute("aria-pressed", String(audio.muted));
